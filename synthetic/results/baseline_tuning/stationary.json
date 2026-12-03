@@ -1,0 +1,91 @@
+{
+  "scenario": "stationary",
+  "tuning_seeds": [
+    7000,
+    7099
+  ],
+  "static_base_stock": {
+    "B": 72,
+    "tuning_reward": 17462.435
+  },
+  "static_top5": [
+    [
+      72,
+      17462.435
+    ],
+    [
+      73,
+      17457.07
+    ],
+    [
+      71,
+      17455.475
+    ],
+    [
+      74,
+      17443.92
+    ],
+    [
+      70,
+      17434.625
+    ]
+  ],
+  "time_aware_base_stock": {
+    "S": 13,
+    "taper_start": 80,
+    "taper_slope": 1.0,
+    "tuning_reward": 17498.78
+  },
+  "time_aware_top5": [
+    [
+      17498.78,
+      {
+        "S": 13,
+        "taper_start": 80,
+        "taper_slope": 1.0
+      }
+    ],
+    [
+      17497.855,
+      {
+        "S": 14,
+        "taper_start": 80,
+        "taper_slope": 2.0
+      }
+    ],
+    [
+      17496.34,
+      {
+        "S": 12,
+        "taper_start": 80,
+        "taper_slope": 1.0
+      }
+    ],
+    [
+      17495.75,
+      {
+        "S": 13,
+        "taper_start": 80,
+        "taper_slope": 2.0
+      }
+    ],
+    [
+      17492.695,
+      {
+        "S": 14,
+        "taper_start": 80,
+        "taper_slope": 1.0
+      }
+    ]
+  ],
+  "rf_v2": {
+    "safety_stock": 12,
+    "tuning_reward": 17457.615,
+    "model": "models/rf_v2/rf_v2_stationary.joblib"
+  },
+  "rf_v1": {
+    "safety_stock": 12,
+    "coverage_days": 3,
+    "note": "original baseline, unchanged and not retuned"
+  }
+}

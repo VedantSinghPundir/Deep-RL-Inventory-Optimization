@@ -1,0 +1,35 @@
+# Python caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Local environments
+.venv/
+venv/
+.env
+.env.*
+audit/venv/
+
+# Generated logs (models are retained in the submission for reproducibility)
+logs/
+
+# Generated audit data and plots
+audit/*.csv
+audit/*.png
+
+# Generated code dumps
+audit_code_dump*.txt
+
+# Editor files
+.vscode/
+.idea/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# TensorBoard logs
+runs/**/events.out.tfevents.*
+archive/
+*.pyc

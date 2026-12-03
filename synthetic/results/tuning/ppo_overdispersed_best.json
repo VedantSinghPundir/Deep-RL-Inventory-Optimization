@@ -1,0 +1,21 @@
+{
+  "algo": "ppo",
+  "scenario": "overdispersed",
+  "config_index": 11,
+  "selection_reward": 16634.1625,
+  "hparams": {
+    "learning_rate": 0.001,
+    "n_steps": 1024,
+    "batch_size": 256,
+    "n_epochs": 10,
+    "gae_lambda": 0.95,
+    "clip_range": 0.2,
+    "ent_coef": 0.01,
+    "net_arch": [
+      64,
+      64
+    ]
+  },
+  "n_configs": 12,
+  "tuning_timesteps": 300000
+}

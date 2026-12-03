@@ -1,0 +1,38 @@
+{
+  "algo": "dqn",
+  "scenario": "seasonal_shock",
+  "train_seed": 3,
+  "tag": "final",
+  "timesteps": 1000000,
+  "n_envs": 8,
+  "device": "cpu",
+  "vecnormalize": true,
+  "ablation": "none",
+  "hparams": {
+    "learning_rate": 0.001,
+    "buffer_size": 100000,
+    "learning_starts": 10000,
+    "batch_size": 256,
+    "train_freq": 4,
+    "gradient_steps": 16,
+    "target_update_interval": 5000,
+    "exploration_fraction": 0.3,
+    "exploration_final_eps": 0.02,
+    "net_arch": [
+      64,
+      64
+    ]
+  },
+  "gamma": 0.99,
+  "selection_seeds": [
+    5000,
+    5099
+  ],
+  "best_timesteps": 350112,
+  "best_selection_reward": 17595.11,
+  "final_selection_reward": 17562.205,
+  "best_model_sha256": "ebd46bbc3c94f5b5a852395a4db53c329d8f5918506e089e7c745dfd1302c877",
+  "final_model_sha256": "70bf2236a836ca5efde2101a349078a39e02212a153421c110aafc3ec3589ae7",
+  "train_seconds": 645.7144026756287,
+  "steps_per_second": 1548.6722858532007
+}

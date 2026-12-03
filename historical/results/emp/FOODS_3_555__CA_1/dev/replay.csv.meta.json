@@ -1,0 +1,266 @@
+{
+  "timestamp_utc": "2026-12-03T01:36:12.190981+00:00",
+  "git_commit": "ad10d43edc2514b21140160b9d70403c85a559e2",
+  "git_tag": null,
+  "git_dirty": true,
+  "config_hash": "d510065f6ece",
+  "python": "3.11.17",
+  "platform": "Linux-6.12.113+deb13-amd64-x86_64-with-glibc2.41",
+  "hostname": "narnia",
+  "packages": {
+    "numpy": "2.4.6",
+    "scipy": "1.17.1",
+    "pandas": "3.1.0",
+    "sklearn": "1.9.1",
+    "joblib": "1.6.0",
+    "gymnasium": "1.4.0",
+    "stable_baselines3": "2.9.0",
+    "torch": "2.14.1+cu130"
+  },
+  "args": {
+    "scenario": "empirical",
+    "seeds": "checkpoint_selection",
+    "baselines": [
+      "static_base_stock",
+      "time_aware",
+      "rf_v2",
+      "dp",
+      "always20"
+    ],
+    "rl_algos": [
+      "ppo",
+      "dqn"
+    ],
+    "rl_root": "runs",
+    "rl_tag": "final",
+    "rl_checkpoint": "best",
+    "tuning_dir": "results/emp/FOODS_3_555__CA_1/baseline_tuning",
+    "rf_v1_model": "models/rf_stationary.joblib",
+    "dp_dir": "models/emp/FOODS_3_555__CA_1/dp",
+    "empirical_params": null,
+    "world_scale": null,
+    "param_uncertainty": false,
+    "replay": true,
+    "shock_size": null,
+    "shock_start": null,
+    "out": "results/emp/FOODS_3_555__CA_1/dev/replay.csv",
+    "final": false,
+    "allow_overwrite": false
+  },
+  "policy_params": {
+    "static_base_stock": {
+      "B": 85
+    },
+    "time_aware_base_stock": {
+      "S": 19,
+      "taper_start": 80,
+      "taper_slope": 2.0
+    },
+    "rf_v2": {
+      "safety_stock": 18,
+      "model": "models/emp/FOODS_3_555__CA_1/rf_v2/rf_v2_empirical.joblib"
+    },
+    "dp_fitted_model": {
+      "table": "models/emp/FOODS_3_555__CA_1/dp/dp_empirical.npz",
+      "exact_value": 17242.594783270815
+    },
+    "always_order_20": {
+      "q": 20
+    },
+    "ppo/seed0": {
+      "run_dir": "runs/ppo/empirical/final/seed0",
+      "hparams": {
+        "learning_rate": 0.001,
+        "n_steps": 512,
+        "batch_size": 512,
+        "n_epochs": 5,
+        "gae_lambda": 0.95,
+        "clip_range": 0.2,
+        "ent_coef": 0.003,
+        "net_arch": [
+          256,
+          256
+        ]
+      },
+      "timesteps": 1503232,
+      "ablation": "none"
+    },
+    "ppo/seed1": {
+      "run_dir": "runs/ppo/empirical/final/seed1",
+      "hparams": {
+        "learning_rate": 0.001,
+        "n_steps": 512,
+        "batch_size": 512,
+        "n_epochs": 5,
+        "gae_lambda": 0.95,
+        "clip_range": 0.2,
+        "ent_coef": 0.003,
+        "net_arch": [
+          256,
+          256
+        ]
+      },
+      "timesteps": 1503232,
+      "ablation": "none"
+    },
+    "ppo/seed2": {
+      "run_dir": "runs/ppo/empirical/final/seed2",
+      "hparams": {
+        "learning_rate": 0.001,
+        "n_steps": 512,
+        "batch_size": 512,
+        "n_epochs": 5,
+        "gae_lambda": 0.95,
+        "clip_range": 0.2,
+        "ent_coef": 0.003,
+        "net_arch": [
+          256,
+          256
+        ]
+      },
+      "timesteps": 1503232,
+      "ablation": "none"
+    },
+    "ppo/seed3": {
+      "run_dir": "runs/ppo/empirical/final/seed3",
+      "hparams": {
+        "learning_rate": 0.001,
+        "n_steps": 512,
+        "batch_size": 512,
+        "n_epochs": 5,
+        "gae_lambda": 0.95,
+        "clip_range": 0.2,
+        "ent_coef": 0.003,
+        "net_arch": [
+          256,
+          256
+        ]
+      },
+      "timesteps": 1503232,
+      "ablation": "none"
+    },
+    "ppo/seed4": {
+      "run_dir": "runs/ppo/empirical/final/seed4",
+      "hparams": {
+        "learning_rate": 0.001,
+        "n_steps": 512,
+        "batch_size": 512,
+        "n_epochs": 5,
+        "gae_lambda": 0.95,
+        "clip_range": 0.2,
+        "ent_coef": 0.003,
+        "net_arch": [
+          256,
+          256
+        ]
+      },
+      "timesteps": 1503232,
+      "ablation": "none"
+    },
+    "dqn/seed0": {
+      "run_dir": "runs/dqn/empirical/final/seed0",
+      "hparams": {
+        "learning_rate": 0.001,
+        "buffer_size": 100000,
+        "learning_starts": 10000,
+        "batch_size": 128,
+        "train_freq": 4,
+        "gradient_steps": 8,
+        "target_update_interval": 2000,
+        "exploration_fraction": 0.2,
+        "exploration_final_eps": 0.02,
+        "net_arch": [
+          64,
+          64
+        ]
+      },
+      "timesteps": 1000000,
+      "ablation": "none"
+    },
+    "dqn/seed1": {
+      "run_dir": "runs/dqn/empirical/final/seed1",
+      "hparams": {
+        "learning_rate": 0.001,
+        "buffer_size": 100000,
+        "learning_starts": 10000,
+        "batch_size": 128,
+        "train_freq": 4,
+        "gradient_steps": 8,
+        "target_update_interval": 2000,
+        "exploration_fraction": 0.2,
+        "exploration_final_eps": 0.02,
+        "net_arch": [
+          64,
+          64
+        ]
+      },
+      "timesteps": 1000000,
+      "ablation": "none"
+    },
+    "dqn/seed2": {
+      "run_dir": "runs/dqn/empirical/final/seed2",
+      "hparams": {
+        "learning_rate": 0.001,
+        "buffer_size": 100000,
+        "learning_starts": 10000,
+        "batch_size": 128,
+        "train_freq": 4,
+        "gradient_steps": 8,
+        "target_update_interval": 2000,
+        "exploration_fraction": 0.2,
+        "exploration_final_eps": 0.02,
+        "net_arch": [
+          64,
+          64
+        ]
+      },
+      "timesteps": 1000000,
+      "ablation": "none"
+    },
+    "dqn/seed3": {
+      "run_dir": "runs/dqn/empirical/final/seed3",
+      "hparams": {
+        "learning_rate": 0.001,
+        "buffer_size": 100000,
+        "learning_starts": 10000,
+        "batch_size": 128,
+        "train_freq": 4,
+        "gradient_steps": 8,
+        "target_update_interval": 2000,
+        "exploration_fraction": 0.2,
+        "exploration_final_eps": 0.02,
+        "net_arch": [
+          64,
+          64
+        ]
+      },
+      "timesteps": 1000000,
+      "ablation": "none"
+    },
+    "dqn/seed4": {
+      "run_dir": "runs/dqn/empirical/final/seed4",
+      "hparams": {
+        "learning_rate": 0.001,
+        "buffer_size": 100000,
+        "learning_starts": 10000,
+        "batch_size": 128,
+        "train_freq": 4,
+        "gradient_steps": 8,
+        "target_update_interval": 2000,
+        "exploration_fraction": 0.2,
+        "exploration_final_eps": 0.02,
+        "net_arch": [
+          64,
+          64
+        ]
+      },
+      "timesteps": 1000000,
+      "ablation": "none"
+    }
+  },
+  "seeds": [
+    0,
+    42
+  ],
+  "variant": "historical_replay_test_windows"
+}

@@ -1,0 +1,91 @@
+{
+  "scenario": "overdispersed",
+  "tuning_seeds": [
+    7000,
+    7099
+  ],
+  "static_base_stock": {
+    "B": 81,
+    "tuning_reward": 16761.465
+  },
+  "static_top5": [
+    [
+      81,
+      16761.465
+    ],
+    [
+      80,
+      16759.78
+    ],
+    [
+      82,
+      16756.275
+    ],
+    [
+      79,
+      16752.39
+    ],
+    [
+      83,
+      16746.045
+    ]
+  ],
+  "time_aware_base_stock": {
+    "S": 22,
+    "taper_start": 80,
+    "taper_slope": 2.0,
+    "tuning_reward": 16834.775
+  },
+  "time_aware_top5": [
+    [
+      16834.775,
+      {
+        "S": 22,
+        "taper_start": 80,
+        "taper_slope": 2.0
+      }
+    ],
+    [
+      16832.495,
+      {
+        "S": 23,
+        "taper_start": 80,
+        "taper_slope": 2.0
+      }
+    ],
+    [
+      16832.09,
+      {
+        "S": 21,
+        "taper_start": 80,
+        "taper_slope": 2.0
+      }
+    ],
+    [
+      16825.745,
+      {
+        "S": 24,
+        "taper_start": 80,
+        "taper_slope": 2.0
+      }
+    ],
+    [
+      16821.795,
+      {
+        "S": 20,
+        "taper_start": 80,
+        "taper_slope": 2.0
+      }
+    ]
+  ],
+  "rf_v2": {
+    "safety_stock": 20,
+    "tuning_reward": 16763.29,
+    "model": "models/rf_v2/rf_v2_overdispersed.joblib"
+  },
+  "rf_v1": {
+    "safety_stock": 12,
+    "coverage_days": 3,
+    "note": "original baseline, unchanged and not retuned"
+  }
+}

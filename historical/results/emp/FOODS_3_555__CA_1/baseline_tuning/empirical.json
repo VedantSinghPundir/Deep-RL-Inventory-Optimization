@@ -1,0 +1,91 @@
+{
+  "scenario": "empirical",
+  "tuning_seeds": [
+    7000,
+    7099
+  ],
+  "static_base_stock": {
+    "B": 85,
+    "tuning_reward": 16742.86
+  },
+  "static_top5": [
+    [
+      85,
+      16742.86
+    ],
+    [
+      84,
+      16742.63
+    ],
+    [
+      86,
+      16739.065
+    ],
+    [
+      83,
+      16735.975
+    ],
+    [
+      87,
+      16730.81
+    ]
+  ],
+  "time_aware_base_stock": {
+    "S": 19,
+    "taper_start": 80,
+    "taper_slope": 2.0,
+    "tuning_reward": 17221.685
+  },
+  "time_aware_top5": [
+    [
+      17221.685,
+      {
+        "S": 19,
+        "taper_start": 80,
+        "taper_slope": 2.0
+      }
+    ],
+    [
+      17220.465,
+      {
+        "S": 20,
+        "taper_start": 80,
+        "taper_slope": 2.0
+      }
+    ],
+    [
+      17216.84,
+      {
+        "S": 18,
+        "taper_start": 80,
+        "taper_slope": 2.0
+      }
+    ],
+    [
+      17214.43,
+      {
+        "S": 21,
+        "taper_start": 80,
+        "taper_slope": 2.0
+      }
+    ],
+    [
+      17205.0,
+      {
+        "S": 17,
+        "taper_start": 80,
+        "taper_slope": 2.0
+      }
+    ]
+  ],
+  "rf_v2": {
+    "safety_stock": 18,
+    "tuning_reward": 17153.185,
+    "model": "models/emp/FOODS_3_555__CA_1/rf_v2/rf_v2_empirical.joblib"
+  },
+  "rf_v1": {
+    "safety_stock": 12,
+    "coverage_days": 3,
+    "note": "original baseline, unchanged and not retuned"
+  }
+}

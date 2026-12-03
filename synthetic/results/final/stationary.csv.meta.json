@@ -1,0 +1,268 @@
+{
+  "timestamp_utc": "2026-11-13T23:36:30.490996+00:00",
+  "git_commit": "169181f9657c2c72e0ecc3724c5317ab5d5dff7c",
+  "git_tag": "v1-frozen",
+  "git_dirty": false,
+  "config_hash": "52ed3bc5022d",
+  "python": "3.11.17",
+  "platform": "Linux-6.12.113+deb13-amd64-x86_64-with-glibc2.41",
+  "hostname": "narnia",
+  "packages": {
+    "numpy": "2.4.6",
+    "scipy": "1.17.1",
+    "pandas": "3.1.0",
+    "sklearn": "1.9.1",
+    "joblib": "1.6.0",
+    "gymnasium": "1.4.0",
+    "stable_baselines3": "2.9.0",
+    "torch": "2.14.1+cu130"
+  },
+  "args": {
+    "scenario": "stationary",
+    "seeds": "final_test",
+    "baselines": [
+      "static_base_stock",
+      "time_aware",
+      "rf_v1",
+      "rf_v2",
+      "dp",
+      "always20"
+    ],
+    "rl_algos": [
+      "ppo",
+      "dqn"
+    ],
+    "rl_root": "runs",
+    "rl_tag": "final",
+    "rl_checkpoint": "best",
+    "tuning_dir": "results/baseline_tuning",
+    "rf_v1_model": "models/rf_stationary.joblib",
+    "dp_dir": "models/dp",
+    "shock_size": null,
+    "shock_start": null,
+    "out": "results/final/stationary.csv",
+    "final": true,
+    "allow_overwrite": false
+  },
+  "policy_params": {
+    "static_base_stock": {
+      "B": 72
+    },
+    "time_aware_base_stock": {
+      "S": 13,
+      "taper_start": 80,
+      "taper_slope": 1.0
+    },
+    "rf_v1": {
+      "safety_stock": 12,
+      "coverage_days": 3,
+      "model": "models/rf_stationary.joblib"
+    },
+    "rf_v2": {
+      "safety_stock": 12,
+      "model": "models/rf_v2/rf_v2_stationary.joblib"
+    },
+    "dp_optimal": {
+      "table": "models/dp/dp_stationary.npz",
+      "exact_value": 17553.56239235087
+    },
+    "always_order_20": {
+      "q": 20
+    },
+    "ppo/seed0": {
+      "run_dir": "runs/ppo/stationary/final/seed0",
+      "hparams": {
+        "learning_rate": 0.001,
+        "n_steps": 1024,
+        "batch_size": 512,
+        "n_epochs": 10,
+        "gae_lambda": 0.95,
+        "clip_range": 0.2,
+        "ent_coef": 0.01,
+        "net_arch": [
+          64,
+          64
+        ]
+      },
+      "timesteps": 1507328,
+      "ablation": "none"
+    },
+    "ppo/seed1": {
+      "run_dir": "runs/ppo/stationary/final/seed1",
+      "hparams": {
+        "learning_rate": 0.001,
+        "n_steps": 1024,
+        "batch_size": 512,
+        "n_epochs": 10,
+        "gae_lambda": 0.95,
+        "clip_range": 0.2,
+        "ent_coef": 0.01,
+        "net_arch": [
+          64,
+          64
+        ]
+      },
+      "timesteps": 1507328,
+      "ablation": "none"
+    },
+    "ppo/seed2": {
+      "run_dir": "runs/ppo/stationary/final/seed2",
+      "hparams": {
+        "learning_rate": 0.001,
+        "n_steps": 1024,
+        "batch_size": 512,
+        "n_epochs": 10,
+        "gae_lambda": 0.95,
+        "clip_range": 0.2,
+        "ent_coef": 0.01,
+        "net_arch": [
+          64,
+          64
+        ]
+      },
+      "timesteps": 1507328,
+      "ablation": "none"
+    },
+    "ppo/seed3": {
+      "run_dir": "runs/ppo/stationary/final/seed3",
+      "hparams": {
+        "learning_rate": 0.001,
+        "n_steps": 1024,
+        "batch_size": 512,
+        "n_epochs": 10,
+        "gae_lambda": 0.95,
+        "clip_range": 0.2,
+        "ent_coef": 0.01,
+        "net_arch": [
+          64,
+          64
+        ]
+      },
+      "timesteps": 1507328,
+      "ablation": "none"
+    },
+    "ppo/seed4": {
+      "run_dir": "runs/ppo/stationary/final/seed4",
+      "hparams": {
+        "learning_rate": 0.001,
+        "n_steps": 1024,
+        "batch_size": 512,
+        "n_epochs": 10,
+        "gae_lambda": 0.95,
+        "clip_range": 0.2,
+        "ent_coef": 0.01,
+        "net_arch": [
+          64,
+          64
+        ]
+      },
+      "timesteps": 1507328,
+      "ablation": "none"
+    },
+    "dqn/seed0": {
+      "run_dir": "runs/dqn/stationary/final/seed0",
+      "hparams": {
+        "learning_rate": 0.001,
+        "buffer_size": 100000,
+        "learning_starts": 10000,
+        "batch_size": 128,
+        "train_freq": 4,
+        "gradient_steps": 16,
+        "target_update_interval": 2000,
+        "exploration_fraction": 0.3,
+        "exploration_final_eps": 0.05,
+        "net_arch": [
+          256,
+          256
+        ]
+      },
+      "timesteps": 1000000,
+      "ablation": "none"
+    },
+    "dqn/seed1": {
+      "run_dir": "runs/dqn/stationary/final/seed1",
+      "hparams": {
+        "learning_rate": 0.001,
+        "buffer_size": 100000,
+        "learning_starts": 10000,
+        "batch_size": 128,
+        "train_freq": 4,
+        "gradient_steps": 16,
+        "target_update_interval": 2000,
+        "exploration_fraction": 0.3,
+        "exploration_final_eps": 0.05,
+        "net_arch": [
+          256,
+          256
+        ]
+      },
+      "timesteps": 1000000,
+      "ablation": "none"
+    },
+    "dqn/seed2": {
+      "run_dir": "runs/dqn/stationary/final/seed2",
+      "hparams": {
+        "learning_rate": 0.001,
+        "buffer_size": 100000,
+        "learning_starts": 10000,
+        "batch_size": 128,
+        "train_freq": 4,
+        "gradient_steps": 16,
+        "target_update_interval": 2000,
+        "exploration_fraction": 0.3,
+        "exploration_final_eps": 0.05,
+        "net_arch": [
+          256,
+          256
+        ]
+      },
+      "timesteps": 1000000,
+      "ablation": "none"
+    },
+    "dqn/seed3": {
+      "run_dir": "runs/dqn/stationary/final/seed3",
+      "hparams": {
+        "learning_rate": 0.001,
+        "buffer_size": 100000,
+        "learning_starts": 10000,
+        "batch_size": 128,
+        "train_freq": 4,
+        "gradient_steps": 16,
+        "target_update_interval": 2000,
+        "exploration_fraction": 0.3,
+        "exploration_final_eps": 0.05,
+        "net_arch": [
+          256,
+          256
+        ]
+      },
+      "timesteps": 1000000,
+      "ablation": "none"
+    },
+    "dqn/seed4": {
+      "run_dir": "runs/dqn/stationary/final/seed4",
+      "hparams": {
+        "learning_rate": 0.001,
+        "buffer_size": 100000,
+        "learning_starts": 10000,
+        "batch_size": 128,
+        "train_freq": 4,
+        "gradient_steps": 16,
+        "target_update_interval": 2000,
+        "exploration_fraction": 0.3,
+        "exploration_final_eps": 0.05,
+        "net_arch": [
+          256,
+          256
+        ]
+      },
+      "timesteps": 1000000,
+      "ablation": "none"
+    }
+  },
+  "seeds": [
+    4000,
+    4199
+  ],
+  "variant": "nominal"
+}

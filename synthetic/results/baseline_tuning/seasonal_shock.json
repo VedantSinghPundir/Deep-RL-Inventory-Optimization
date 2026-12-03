@@ -1,0 +1,91 @@
+{
+  "scenario": "seasonal_shock",
+  "tuning_seeds": [
+    7000,
+    7099
+  ],
+  "static_base_stock": {
+    "B": 85,
+    "tuning_reward": 17031.785
+  },
+  "static_top5": [
+    [
+      85,
+      17031.785
+    ],
+    [
+      86,
+      17029.44
+    ],
+    [
+      84,
+      17027.855
+    ],
+    [
+      87,
+      17022.485
+    ],
+    [
+      83,
+      17016.83
+    ]
+  ],
+  "time_aware_base_stock": {
+    "S": 19,
+    "taper_start": 70,
+    "taper_slope": 1.0,
+    "tuning_reward": 17660.07
+  },
+  "time_aware_top5": [
+    [
+      17660.07,
+      {
+        "S": 19,
+        "taper_start": 70,
+        "taper_slope": 1.0
+      }
+    ],
+    [
+      17658.635,
+      {
+        "S": 20,
+        "taper_start": 70,
+        "taper_slope": 1.0
+      }
+    ],
+    [
+      17655.3,
+      {
+        "S": 18,
+        "taper_start": 70,
+        "taper_slope": 1.0
+      }
+    ],
+    [
+      17654.04,
+      {
+        "S": 17,
+        "taper_start": 80,
+        "taper_slope": 2.0
+      }
+    ],
+    [
+      17652.25,
+      {
+        "S": 18,
+        "taper_start": 80,
+        "taper_slope": 2.0
+      }
+    ]
+  ],
+  "rf_v2": {
+    "safety_stock": 13,
+    "tuning_reward": 17654.11,
+    "model": "models/rf_v2/rf_v2_seasonal_shock.joblib"
+  },
+  "rf_v1": {
+    "safety_stock": 12,
+    "coverage_days": 3,
+    "note": "original baseline, unchanged and not retuned"
+  }
+}

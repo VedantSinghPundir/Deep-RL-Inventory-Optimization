@@ -1,0 +1,33 @@
+{
+  "timestamp_utc": "2026-11-12T19:27:03.575371+00:00",
+  "git_commit": "37bd144ca4f61ee1657cbdac073c768332b6e2d1",
+  "git_tag": null,
+  "git_dirty": true,
+  "config_hash": "52ed3bc5022d",
+  "python": "3.11.17",
+  "platform": "Linux-6.12.113+deb13-amd64-x86_64-with-glibc2.41",
+  "hostname": "narnia",
+  "packages": {
+    "numpy": "2.4.6",
+    "scipy": "1.17.1",
+    "pandas": "3.1.0",
+    "sklearn": "1.9.1",
+    "joblib": "1.6.0",
+    "gymnasium": "1.4.0",
+    "stable_baselines3": "2.9.0",
+    "torch": "2.14.1+cu130"
+  },
+  "hparams": {
+    "learning_rate": 0.0001,
+    "n_steps": 256,
+    "batch_size": 512,
+    "n_epochs": 10,
+    "gae_lambda": 0.95,
+    "clip_range": 0.2,
+    "ent_coef": 0.01,
+    "net_arch": [
+      128,
+      128
+    ]
+  }
+}

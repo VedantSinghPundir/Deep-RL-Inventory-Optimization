@@ -1,0 +1,13 @@
+kind,policy,params,exact_expected_reward,gap_to_dp_pct
+stationary,dp_optimal,,17553.56,0.000
+stationary,static_base_stock,B=72,17476.61,0.438
+stationary,always_order_20,,16700.61,4.859
+stationary,time_aware_base_stock,"{'S': 13, 'taper_start': 80, 'taper_slope': 1.0}",17518.27,0.201
+seasonal,dp_optimal,,17551.65,0.000
+seasonal,static_base_stock,B=82,16769.33,4.457
+seasonal,always_order_20,,14912.74,15.035
+seasonal,time_aware_base_stock,"{'S': 12, 'taper_start': 80, 'taper_slope': 1.0}",17511.55,0.228
+overdispersed,dp_optimal,,16872.31,0.000
+overdispersed,static_base_stock,B=81,16732.02,0.831
+overdispersed,always_order_20,,15483.72,8.230
+overdispersed,time_aware_base_stock,"{'S': 23, 'taper_start': 80, 'taper_slope': 2.0}",16813.94,0.346

@@ -1,0 +1,36 @@
+{
+  "algo": "ppo",
+  "scenario": "overdispersed",
+  "train_seed": 100,
+  "tag": "tune_cfg00",
+  "timesteps": 303104,
+  "n_envs": 8,
+  "device": "cpu",
+  "vecnormalize": true,
+  "ablation": "none",
+  "hparams": {
+    "learning_rate": 0.0003,
+    "n_steps": 512,
+    "batch_size": 256,
+    "n_epochs": 10,
+    "gae_lambda": 0.95,
+    "clip_range": 0.2,
+    "ent_coef": 0.01,
+    "net_arch": [
+      64,
+      64
+    ]
+  },
+  "gamma": 0.99,
+  "selection_seeds": [
+    5000,
+    5099
+  ],
+  "best_timesteps": 303104,
+  "best_selection_reward": 16628.535,
+  "final_selection_reward": 16628.535,
+  "best_model_sha256": "c642f83b8a2ab15a6d06c69a9097cf1fbeb77621aa491119cedf19c19eca22af",
+  "final_model_sha256": "c642f83b8a2ab15a6d06c69a9097cf1fbeb77621aa491119cedf19c19eca22af",
+  "train_seconds": 47.4352171421051,
+  "steps_per_second": 6389.851638962028
+}

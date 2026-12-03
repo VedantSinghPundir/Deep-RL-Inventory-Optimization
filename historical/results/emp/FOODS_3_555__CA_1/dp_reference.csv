@@ -1,0 +1,5 @@
+kind,policy,params,exact_expected_reward,gap_to_dp_pct
+empirical,dp_optimal,,17242.59,0.000
+empirical,static_base_stock,B=85,16670.70,3.317
+empirical,always_order_20,,15998.91,7.213
+empirical,time_aware_base_stock,"{'S': 19, 'taper_start': 80, 'taper_slope': 2.0}",17186.97,0.323

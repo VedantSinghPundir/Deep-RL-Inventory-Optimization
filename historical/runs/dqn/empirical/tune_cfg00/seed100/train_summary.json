@@ -1,0 +1,38 @@
+{
+  "algo": "dqn",
+  "scenario": "empirical",
+  "train_seed": 100,
+  "tag": "tune_cfg00",
+  "timesteps": 300000,
+  "n_envs": 8,
+  "device": "cpu",
+  "vecnormalize": true,
+  "ablation": "none",
+  "hparams": {
+    "learning_rate": 0.0001,
+    "buffer_size": 100000,
+    "learning_starts": 10000,
+    "batch_size": 128,
+    "train_freq": 4,
+    "gradient_steps": 8,
+    "target_update_interval": 2000,
+    "exploration_fraction": 0.3,
+    "exploration_final_eps": 0.05,
+    "net_arch": [
+      64,
+      64
+    ]
+  },
+  "gamma": 0.99,
+  "selection_seeds": [
+    5000,
+    5099
+  ],
+  "best_timesteps": 100032,
+  "best_selection_reward": 15414.285,
+  "final_selection_reward": 13208.435,
+  "best_model_sha256": "49bb9e06e84b0d8f3b36fc9ad163c5e1903371e440467f36e585b2e6b3178050",
+  "final_model_sha256": "29cc2fae52635e5c43555714f84b39e936bccdb47166be24765bacc2006f1b99",
+  "train_seconds": 92.96655774116516,
+  "steps_per_second": 3226.966850114548
+}

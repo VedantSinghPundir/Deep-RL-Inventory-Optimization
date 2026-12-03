@@ -1,0 +1,14 @@
+# Minimum versions. After installing on Narnia, run:
+#   pip freeze > requirements.lock.txt
+# and commit the lock file; every run also writes its package versions to
+# <output>.meta.json (common/run_meta.py).
+numpy>=1.26
+scipy>=1.11
+pandas>=2.0
+scikit-learn>=1.5
+joblib>=1.3
+gymnasium>=1.0
+stable-baselines3>=2.3
+torch>=2.2
+pytest>=8.0
+matplotlib>=3.8

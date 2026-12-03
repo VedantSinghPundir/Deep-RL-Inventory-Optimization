@@ -1,0 +1,60 @@
+# Reproducibility
+
+## Original execution environment
+
+Final metadata for both studies records:
+
+- Python 3.11.17;
+- Linux 6.12.113, Debian 13, glibc 2.41;
+- NumPy 2.4.6;
+- SciPy 1.17.1;
+- pandas 3.1.0;
+- scikit-learn 1.9.1;
+- joblib 1.6.0;
+- Gymnasium 1.4.0;
+- Stable-Baselines3 2.9.0;
+- PyTorch 2.14.1+cu130.
+
+The synthetic `requirements.lock.txt` is an original environment snapshot, but it includes a non-portable local `file://` entry and GPU/environment packages. It is preserved as evidence, not presented as a portable installer.
+
+## Cleanup verification environment
+
+An isolated `.venv` was created inside the submission workspace. Global Python and original training environments were not modified.
+
+- Python 3.12.10, Windows 11;
+- NumPy 2.5.5;
+- SciPy 1.18.1;
+- pandas 3.1.2;
+- scikit-learn 1.9.1;
+- joblib 1.6.0;
+- Gymnasium 1.4.0;
+- Stable-Baselines3 2.9.2;
+- PyTorch 2.15.0+cpu;
+- matplotlib 3.11.2;
+- pytest 9.2.0;
+- CUDA unavailable.
+
+The complete freeze is in `verification_environment_freeze.txt`. This environment verifies compatibility; it is not claimed to be the original training environment.
+
+## Verified operations
+
+1. Complete unit suites: synthetic 36 passed; historical 46 passed.
+2. All 40 selected checkpoints loaded with matching VecNormalize files.
+3. PPO/DQN inference was run twice on non-reserved seed 9000 for every scenario and training seed; the paired CSV hashes matched exactly.
+4. Synthetic and historical main summaries were rebuilt from frozen CSVs and matched the originals after newline normalization.
+5. Synthetic and historical figures were regenerated to `_verification_outputs/`, never to published figure directories.
+6. Empirical final-seed guard tests rejected non-final use and protected existing output bytes without evaluating final seeds.
+
+## Integrity rules
+
+- Never write to `results/final/` or the M5 `results/.../final/` directories.
+- Never use seeds 4000–4199 or 24000–24199 for smoke testing.
+- Always pass a new `--out` or `--out-dir` path.
+- Check `FILE_MANIFEST.sha256` before and after handling artifacts.
+- Treat model ZIPs and VecNormalize files as inseparable pairs.
+- Do not interpret regenerated PNG/PDF byte differences across matplotlib versions as numerical-result changes; compare source CSVs and visual content.
+
+## Known warnings
+
+Gymnasium's checker warns that the observation `Box` has infinite lower and upper bounds. This is consistent with the original declared observation space; actual observations are finite and all API tests pass. Scientific logic was not changed to suppress the warning.
+

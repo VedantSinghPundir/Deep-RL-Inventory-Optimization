@@ -1,0 +1,73 @@
+{
+  "timestamp_utc": "2026-12-02T23:25:18.554450+00:00",
+  "git_commit": "29714aeecd34e13472b26a3754939f50d6fd67fc",
+  "git_tag": null,
+  "git_dirty": true,
+  "config_hash": "d510065f6ece",
+  "python": "3.13.18",
+  "platform": "Linux-6.18.44-fc-v1098-x86_64-with-glibc2.39",
+  "hostname": "vm",
+  "packages": {
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
+    "pandas": "3.0.5",
+    "sklearn": "1.9.1",
+    "joblib": "1.6.0",
+    "gymnasium": "1.4.0",
+    "stable_baselines3": "2.9.2",
+    "torch": "2.15.0+cu132"
+  },
+  "args": {
+    "scenario": "empirical",
+    "seeds": "checkpoint_selection",
+    "baselines": [
+      "static_base_stock",
+      "time_aware",
+      "rf_v2",
+      "dp",
+      "always20"
+    ],
+    "rl_algos": [],
+    "rl_root": "runs",
+    "rl_tag": "final",
+    "rl_checkpoint": "best",
+    "tuning_dir": "results/emp/FOODS_3_555__CA_1/baseline_tuning",
+    "rf_v1_model": "models/rf_stationary.joblib",
+    "dp_dir": "models/emp/FOODS_3_555__CA_1/dp",
+    "empirical_params": null,
+    "world_scale": null,
+    "param_uncertainty": false,
+    "replay": true,
+    "shock_size": null,
+    "shock_start": null,
+    "out": "results/emp/FOODS_3_555__CA_1/replay_baselines.csv",
+    "final": false,
+    "allow_overwrite": false
+  },
+  "policy_params": {
+    "static_base_stock": {
+      "B": 85
+    },
+    "time_aware_base_stock": {
+      "S": 19,
+      "taper_start": 80,
+      "taper_slope": 2.0
+    },
+    "rf_v2": {
+      "safety_stock": 18,
+      "model": "models/emp/FOODS_3_555__CA_1/rf_v2/rf_v2_empirical.joblib"
+    },
+    "dp_fitted_model": {
+      "table": "models/emp/FOODS_3_555__CA_1/dp/dp_empirical.npz",
+      "exact_value": 17242.594783270815
+    },
+    "always_order_20": {
+      "q": 20
+    }
+  },
+  "seeds": [
+    0,
+    42
+  ],
+  "variant": "historical_replay_test_windows"
+}

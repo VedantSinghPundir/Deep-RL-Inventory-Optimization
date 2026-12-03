@@ -1,0 +1,75 @@
+{
+  "timestamp_utc": "2026-11-12T02:32:15.291124+00:00",
+  "git_commit": "4bed870de5a84f3086945689971ff6f34423fbee",
+  "git_tag": null,
+  "git_dirty": true,
+  "config_hash": "52ed3bc5022d",
+  "python": "3.11.17",
+  "platform": "Linux-6.12.113+deb13-amd64-x86_64-with-glibc2.41",
+  "hostname": "narnia",
+  "packages": {
+    "numpy": "2.4.6",
+    "scipy": "1.17.1",
+    "pandas": "3.1.0",
+    "sklearn": "1.9.1",
+    "joblib": "1.6.0",
+    "gymnasium": "1.4.0",
+    "stable_baselines3": "2.9.0",
+    "torch": "2.14.1+cu130"
+  },
+  "args": {
+    "scenario": "stationary",
+    "seeds": "checkpoint_selection",
+    "baselines": [
+      "static_base_stock",
+      "time_aware",
+      "rf_v1",
+      "rf_v2",
+      "dp",
+      "always20"
+    ],
+    "rl_algos": [],
+    "rl_root": "runs",
+    "rl_tag": "final",
+    "rl_checkpoint": "best",
+    "tuning_dir": "results/baseline_tuning",
+    "rf_v1_model": "models/rf_stationary.joblib",
+    "dp_dir": "models/dp",
+    "shock_size": null,
+    "shock_start": null,
+    "out": "results/dev/stationary_baselines.csv",
+    "final": false,
+    "allow_overwrite": false
+  },
+  "policy_params": {
+    "static_base_stock": {
+      "B": 72
+    },
+    "time_aware_base_stock": {
+      "S": 13,
+      "taper_start": 80,
+      "taper_slope": 1.0
+    },
+    "rf_v1": {
+      "safety_stock": 12,
+      "coverage_days": 3,
+      "model": "models/rf_stationary.joblib"
+    },
+    "rf_v2": {
+      "safety_stock": 12,
+      "model": "models/rf_v2/rf_v2_stationary.joblib"
+    },
+    "dp_optimal": {
+      "table": "models/dp/dp_stationary.npz",
+      "exact_value": 17553.56239235087
+    },
+    "always_order_20": {
+      "q": 20
+    }
+  },
+  "seeds": [
+    5000,
+    5099
+  ],
+  "variant": "nominal"
+}
