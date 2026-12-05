@@ -57,9 +57,9 @@ SEED_RANGES = {
     # New protocol (PREREG.md).
     "final_test": (4000, 4199),          # touched once, after freeze
     "checkpoint_selection": (5000, 5099),  # RL checkpoint + RL hyperparameter selection
-    "baseline_tuning": (7000, 7099),     # static B, time-aware params, RF-V2 safety stock
-    "rf_train": (8000, 8499),            # RF-V2 training episodes
-    "rf_val": (8500, 8599),              # RF-V2 forecast-error check (not used for tuning)
+    "baseline_tuning": (7000, 7099),     # time-aware and Random Forest parameters
+    "rf_train": (8000, 8499),            # Random Forest training episodes
+    "rf_val": (8500, 8599),              # Random Forest forecast-error check
     # Reserved for a re-run if a bug is found after the final test.
     "final_rerun_reserve": (6000, 6199),
 }
@@ -128,7 +128,6 @@ DQN_SPACE = {
 # ---------------------------------------------------------------------------
 # Baseline tuning grids (all tuned on SEED_RANGES["baseline_tuning"])
 # ---------------------------------------------------------------------------
-STATIC_B_GRID = list(range(50, 111, 1))
 TIME_AWARE_S_GRID = list(range(0, 31, 1))
 TIME_AWARE_TAPER_START_GRID = [90, 80, 70, 60]   # 90 = no taper
 TIME_AWARE_TAPER_SLOPE_GRID = [1.0, 2.0, 4.0]
@@ -140,12 +139,6 @@ RF_PARAMS = {
     "min_samples_leaf": 5,
     "random_state": 42,
 }
-
-# Pre-declared decision thresholds (see PREREG addendum).
-GATE1_DP_GAP_TIE = 0.005       # DP optimum within 0.5% of base-stock -> tie setting
-GATE2_RL_STATIONARY_WITHIN = 0.01   # RL should come within 1% of base-stock / DP
-DEBUG_TRIGGER_GAP = 0.02       # >2% below base-stock after a fair budget -> debug first
-
 
 def seed_range(name):
     """Inclusive (lo, hi) pair -> python range."""

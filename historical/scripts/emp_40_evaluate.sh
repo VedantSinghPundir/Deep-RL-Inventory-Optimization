@@ -14,7 +14,7 @@ if [ "$STAGE" = final ]; then
   FINAL_ARG=--final
 fi
 OUT=results/emp/$SERIES/$STAGE; mkdir -p $OUT
-BASE="--scenario empirical --baselines static_base_stock time_aware rf_v2 dp always20 --tuning-dir results/emp/$SERIES/baseline_tuning --dp-dir models/emp/$SERIES/dp"
+BASE="--scenario empirical --baselines time_aware rf dp --tuning-dir results/emp/$SERIES/baseline_tuning --dp-dir models/emp/$SERIES/dp"
 [ "$RL" = 1 ] && BASE="$BASE --rl-algos ppo dqn --rl-tag $TAG"
 python -m evaluation.evaluate_policies $BASE --seeds $SEEDS $FINAL_ARG --out $OUT/nominal.csv
 python -m evaluation.evaluate_policies $BASE --seeds $SEEDS $FINAL_ARG --replay --out $OUT/replay.csv
@@ -23,5 +23,5 @@ for s in 1.1 1.2; do
 done
 python -m evaluation.evaluate_policies $BASE --seeds $SEEDS $FINAL_ARG --param-uncertainty --out $OUT/param_uncertainty.csv
 python -m evaluation.summarize $OUT/nominal.csv $OUT/replay.csv $OUT/world_scale_*.csv $OUT/param_uncertainty.csv \
-  --reference static_base_stock time_aware_base_stock --out $OUT/summary
+  --reference time_aware_base_stock --out $OUT/summary
 echo "Read $OUT/summary.md"

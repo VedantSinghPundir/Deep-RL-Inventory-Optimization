@@ -29,7 +29,7 @@ PY
 done; done
 for tag in abl_no_lags abl_no_time abl_gamma0.9; do
   python -m evaluation.evaluate_policies --scenario seasonal_shock --seeds checkpoint_selection \
-    --baselines static_base_stock time_aware --rl-algos ppo dqn --rl-tag $tag \
+    --baselines time_aware --rl-algos ppo dqn --rl-tag $tag \
     --out results/dev/ablation_${tag}.csv
 done
 echo "Compare results/dev/ablation_*.csv against results/dev/seasonal_shock_all.csv (tag final)."

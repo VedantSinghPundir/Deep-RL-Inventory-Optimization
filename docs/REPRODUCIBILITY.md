@@ -38,11 +38,13 @@ The complete freeze is in `verification_environment_freeze.txt`. This environmen
 
 ## Verified operations
 
-1. Complete unit suites: synthetic 36 passed; historical 46 passed.
+1. Current final-scope unit suites: synthetic 32 passed (two unchanged Gymnasium warnings); historical 42 passed.
 2. All 40 selected checkpoints loaded with matching VecNormalize files.
 3. PPO/DQN inference was run twice on non-reserved seed 9000 for every scenario and training seed; the paired CSV hashes matched exactly.
 4. Synthetic and historical main summaries were rebuilt from frozen CSVs and matched the originals after newline normalization.
-5. Synthetic and historical figures were regenerated to `_verification_outputs/`, never to published figure directories.
+5. During initial cleanup, figures were regenerated to `_verification_outputs/`. For the approved
+   five-method scope, professor-facing figures were regenerated from existing result and
+   learning-curve files only; no evaluation or training was run.
 6. Empirical final-seed guard tests rejected non-final use and protected existing output bytes without evaluating final seeds.
 
 ## Integrity rules

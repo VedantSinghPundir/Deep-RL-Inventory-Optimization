@@ -8,7 +8,7 @@ pip install -r requirements.txt            # same environment as the original pr
 python -m pytest -q tests                  # expect 43 passed
 # step 0 (optional: refit; needs data/raw/m5/{sales_train_evaluation.csv,calendar.csv})
 ./scripts/emp_00_prepare.sh
-# step 1: DP, RF-V2, baseline tuning (few minutes, CPU)
+# step 1: DP, Random Forest, and time-aware baseline tuning (few minutes, CPU)
 ./scripts/emp_10_baselines.sh
 # step 2: RL tuning (12 configs x 300k steps, PPO and DQN)
 SCENARIOS=empirical ./scripts/20_tune_rl.sh
@@ -20,4 +20,4 @@ STAGE=dev ./scripts/emp_40_evaluate.sh
 STAGE=final ./scripts/emp_40_evaluate.sh
 ```
 Outputs: `results/emp/<series>/{dev,final}/summary.md` (+ CSVs). Final seeds 24000-24199 are used only by STAGE=final.
-If `emp_10` finds the static B or time-aware S on a grid edge, widen that grid for `empirical` only and log it in docs/DECISION_LOG.md.
+The frozen fitted parameters are already present; do not retune them for submission reproduction.

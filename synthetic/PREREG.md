@@ -1,5 +1,9 @@
 ﻿# MECE-689 Inventory RL - Experimental Protocol
 
+> Historical protocol record. This document predates the approved five-method final scope.
+> It is preserved to document decisions before results; the final paper reports only
+> time-aware base-stock, Random Forest, Dynamic Programming, PPO, and DQN.
+
 ## Project
 Evaluating Deep Reinforcement Learning Against Forecast-Based Inventory Policies Under Stochastic and Non-Stationary Demand
 

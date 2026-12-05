@@ -1,7 +1,8 @@
 # Cleanup Report
 
 Date completed: 2026-12-03  
-Status: uncommitted professor-facing working tree; no push or publication performed.
+Status: original cleanup committed locally; current five-method scope update staged but
+uncommitted; no push or publication performed.
 
 ## Scope followed
 
@@ -46,7 +47,8 @@ The originals were not moved or edited.
 
 Protected-artifact comparison: 2,052 submission files checked against the pre-migration manifest, zero mismatches.
 
-Final submission manifest: 2,233 files. A full verification pass reported zero missing or changed entries. The manifest excludes itself to avoid a circular checksum.
+Current submission manifest: 2,222 indexed file entries. A full verification pass reported zero
+missing or changed entries. The manifest excludes itself to avoid a circular checksum.
 
 ## Excluded from professor-facing copy but preserved externally
 
@@ -78,9 +80,13 @@ No original research file was permanently deleted.
 | `.gitignore` | Ignores isolated environment and temporary verification outputs | Repository hygiene only |
 | `docs/*.md`, reports, checklist | Added provenance and reproduction documentation | Documentation only |
 
-No existing result, model, normalization, fitted parameter, or historical metadata file was modified.
+For the current five-method update, frozen raw results, metadata, models, normalization states,
+and fitted parameters remain unchanged. Derived summaries and professor-facing figures were
+regenerated from existing data to show only the approved methods.
 
 ## Git state
 
-The submission repository is intentionally uncommitted pending approval. It contains the original histories as refs and preserves `v0-audited` and `v1-frozen`. No remote push, release, deletion, or migration commit occurred.
+The submission repository contains the original histories as refs and preserves `v0-audited`
+and `v1-frozen`. The current scope changes are staged on `main` pending approval. No remote push,
+release, training, or reserved final evaluation occurred.
 

@@ -8,7 +8,7 @@ SCENARIOS=${SCENARIOS:-"seasonal_shock overdispersed stationary"}
 mkdir -p results/final
 for sc in $SCENARIOS; do
   python -m evaluation.evaluate_policies --scenario $sc --seeds final_test --final \
-    --baselines static_base_stock time_aware rf_v1 rf_v2 dp always20 --rl-algos ppo dqn \
+    --baselines time_aware rf dp --rl-algos ppo dqn \
     --out results/final/${sc}.csv
 done
 python -m evaluation.summarize results/final/*.csv --dp-csv results/dp_reference.csv \

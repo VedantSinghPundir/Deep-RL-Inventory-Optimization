@@ -1,5 +1,19 @@
 # Reproducibility Checklist
 
+## Current submission update (2026-12-03)
+
+- [x] Final reporting scope is exactly time-aware base-stock, Random Forest, Dynamic Programming, PPO, and DQN.
+- [x] Frozen raw result files and protected model artifacts are unchanged; filtered summaries preserve internal identifiers.
+- [x] Synthetic final-scope suite passed: 32 tests with two unchanged Gymnasium bounds warnings.
+- [x] Historical final-scope suite passed: 42 tests.
+- [x] Public `time_aware rf dp` evaluation interface passed on non-reserved development seeds in both studies.
+- [x] Professor-facing summaries and figures contain only retained methods and were rebuilt from existing data.
+- [x] No training or reserved final evaluation was run.
+- [ ] User approval is required before committing; pushing remains separately prohibited.
+
+The remaining sections are the original audit-era checklist and are retained as a provenance
+record; unchecked items do not override the completed submission evidence above.
+
 This checklist distinguishes the current audited state from work proposed after approval.
 
 ## Current audit status

@@ -1,6 +1,6 @@
 # Deep Reinforcement Learning for Inventory Control
 
-MECE-689 final project repository. This submission contains two independently executable studies comparing PPO and DQN with classical inventory policies in the same 90-day lost-sales setting:
+MECE-689 final project repository. This submission contains two independently executable studies comparing PPO and DQN with three strong classical/forecast-based methods in the same 90-day lost-sales setting: time-aware base-stock, Random Forest (RF), and Dynamic Programming (DP).
 
 1. [`synthetic/`](synthetic/) — controlled stationary, overdispersed, and seasonal-plus-shock demand.
 2. [`historical/`](historical/) — a Walmart M5-calibrated weekday demand model, held-out historical replay, and demand-model sensitivity analysis.
@@ -9,7 +9,9 @@ The implementations intentionally remain separate. They share research methodolo
 
 ## Research question and main conclusion
 
-The project asks when model-free deep RL improves on tuned classical inventory policies under stochastic and non-stationary demand. In the controlled study, PPO and DQN were competitive and beat a static base-stock rule under seasonal shock demand, but neither beat the strongest time-aware/RF policy. In the M5-calibrated study, PPO beat static base-stock under nominal simulation and historical replay, but remained below the time-aware policy; DQN was less stable across training seeds. The evidence supports careful policy comparison rather than a general claim that RL is superior.
+The project asks whether model-free PPO and DQN outperform strong inventory policies under stochastic and non-stationary demand. Across the controlled and M5-calibrated studies, PPO and DQN are competitive in some settings but do not outperform time-aware base-stock. Random Forest is also consistently strong, while DP supplies an exact fitted-model reference where its assumptions apply. DQN is less stable across training seeds. The evidence supports careful policy comparison rather than a general claim that RL is superior.
+
+The final paper scope contains exactly five methods: **Time-aware base-stock, Random Forest, Dynamic Programming, PPO, and DQN**. Frozen CSVs and metadata retain legacy `rf_v2` identifiers and rows for previously evaluated methods as research records; professor-facing summaries and figures filter to the five selected methods without changing any retained numerical value.
 
 ## Repository map
 
@@ -54,7 +56,8 @@ cd ../historical
 python -m pytest -q
 ```
 
-Verified results on 2026-12-03: synthetic `36 passed`; historical `46 passed`.
+Verified final-scope results on 2026-12-03: synthetic `32 passed` (two unchanged
+Gymnasium warnings); historical `42 passed`.
 
 ## Inspect existing results
 
@@ -94,7 +97,7 @@ python -m evaluation.summarize \
   results/emp/FOODS_3_555__CA_1/final/world_scale_1.1.csv \
   results/emp/FOODS_3_555__CA_1/final/world_scale_1.2.csv \
   results/emp/FOODS_3_555__CA_1/final/param_uncertainty.csv \
-  --reference static_base_stock time_aware_base_stock \
+  --reference time_aware_base_stock \
   --out ../reproduced/historical_summary
 ```
 

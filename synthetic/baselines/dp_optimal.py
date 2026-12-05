@@ -203,17 +203,6 @@ def evaluate_policy_exact(kind, policy_fn, **kwargs):
 
 
 # ---------------------------------------------------------------------------
-# Reference policies in vectorised form (for exact evaluation)
-# ---------------------------------------------------------------------------
-def static_base_stock_fn(B):
-    return lambda t, inv, pend: np.clip(B - inv - pend, 0, cfg.MAX_ORDER)
-
-
-def constant_order_fn(q):
-    return lambda t, inv, pend: np.full(np.broadcast(inv, pend).shape, q)
-
-
-# ---------------------------------------------------------------------------
 # Stage 1 command line
 # ---------------------------------------------------------------------------
 def main():
@@ -234,19 +223,6 @@ def main():
         res.save(Path(args.model_dir) / f"dp_{kind}.npz")
         print(f"DP optimum (exact expected 90-day reward): {res.value:.2f}")
         rows.append((kind, "dp_optimal", "", res.value))
-
-        best_b = max(
-            ((B, evaluate_policy_exact(kind, static_base_stock_fn(B), model_fn=mf))
-             for B in cfg.STATIC_B_GRID),
-            key=lambda x: x[1],
-        )
-        print(f"best static base-stock: B={best_b[0]}  value={best_b[1]:.2f}  "
-              f"gap={(res.value - best_b[1]) / res.value:.3%}")
-        rows.append((kind, "static_base_stock", f"B={best_b[0]}", best_b[1]))
-
-        a20 = evaluate_policy_exact(kind, constant_order_fn(20), model_fn=mf)
-        rows.append((kind, "always_order_20", "", a20))
-        print(f"always order 20: {a20:.2f}")
 
         s_grid = cfg.TIME_AWARE_S_GRID[::2] if args.fast else cfg.TIME_AWARE_S_GRID
         best_ta = None

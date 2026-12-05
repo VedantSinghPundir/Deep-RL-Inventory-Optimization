@@ -1,7 +1,6 @@
 import numpy as np
 from sklearn.ensemble import RandomForestRegressor
 
-from baselines.base_stock import base_stock_policy
 from baselines.rf_v2 import build_dataset
 from baselines.time_aware_base_stock import time_aware_order
 from configs import experiment as cfg
@@ -24,14 +23,6 @@ def env_reward(scenario, seed, act):
 
 def demands_for(scenario):
     return np.stack([generate_demand(scenario, cfg.HORIZON, s) for s in SEEDS])
-
-
-def test_static_base_stock_matches_environment():
-    for scenario in cfg.SCENARIOS:
-        _, fast = fast_sim.simulate(demands_for(scenario), fast_sim.static_order_fn(80))
-        slow = [env_reward(scenario, s, lambda e: base_stock_policy(e.inventory, e.pending_order, 80))
-                for s in SEEDS]
-        np.testing.assert_allclose(fast, slow)
 
 
 def test_time_aware_matches_environment_including_taper():

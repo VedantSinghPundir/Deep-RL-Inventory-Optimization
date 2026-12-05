@@ -8,7 +8,7 @@ This directory is the independently executable historical component of the MECE-
 - Uses `FOODS_3_555 @ CA_1` as the primary series.
 - Fits a weekday-mean NB2 demand model using a chronological 60/20/20 split.
 - Retains the original 90-day inventory dynamics, costs, lead time, actions, reward, and 12-dimensional observation.
-- Compares static and time-aware base-stock, RF-V2, fitted-model DP, constant order, PPO, and DQN.
+- Compares the five final methods: time-aware base-stock, Random Forest, fitted-model DP, PPO, and DQN.
 - Evaluates nominal simulation, 43 held-out historical replay windows, +10%/+20% demand scale, and parameter uncertainty.
 
 This is a real-data-calibrated simulation and historical policy replay. It is not a validation against observed inventory records: M5 has sales, not stock-on-hand, replenishment, or stockout indicators.
@@ -21,7 +21,7 @@ data/empirical/                   fitted parameters and replay windows
 environment/empirical_demand.py   empirical demand generator
 results/emp/FOODS_3_555__CA_1/    development and final results
 runs/{ppo,dqn}/empirical/final/   five selected runs per algorithm
-models/emp/FOODS_3_555__CA_1/     DP and RF-V2 artifacts
+models/emp/FOODS_3_555__CA_1/     DP and Random Forest artifacts (`rf_v2` legacy path)
 figures_emp/                      final empirical figures
 docs/                             dataset, model, plan, and decision records
 EXTENSION_RUNBOOK.md              original experiment runbook
@@ -34,7 +34,7 @@ python -m pip install -r requirements.txt
 python -m pytest -q
 ```
 
-Verification on 2026-12-03: `46 passed` in an isolated CPU environment.
+Final-scope verification on 2026-12-03: `42 passed` in an isolated CPU environment.
 
 ## Inspect completed results
 
@@ -54,7 +54,7 @@ python -m evaluation.summarize \
   results/emp/FOODS_3_555__CA_1/final/world_scale_1.1.csv \
   results/emp/FOODS_3_555__CA_1/final/world_scale_1.2.csv \
   results/emp/FOODS_3_555__CA_1/final/param_uncertainty.csv \
-  --reference static_base_stock time_aware_base_stock \
+  --reference time_aware_base_stock \
   --out ../reproduced/historical_summary
 ```
 
@@ -95,4 +95,9 @@ Do not run `STAGE=final`; the final seeds and outputs are frozen research eviden
 - Replay windows overlap and are not independent.
 - M5 was acquired from a Nixtla mirror and was not byte-compared with Kaggle originals.
 - The time-aware baseline uses estimated weekday structure and remains stronger than PPO/DQN in the reported comparisons.
+
+The final paper uses time-aware base-stock as the primary comparator. Internal serialized-model
+paths and frozen result identifiers remain unchanged so the retained Random Forest artifacts
+still load. Previously evaluated methods remain in raw CSVs and Git history but are filtered
+from professor-facing summaries and figures.
 

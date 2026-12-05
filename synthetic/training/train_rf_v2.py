@@ -1,5 +1,5 @@
 """
-Train RF-V2 forecasters (one per demand scenario).
+Train Random Forest forecasters (legacy artifact identifier: rf_v2).
 
     python -m training.train_rf_v2                      # all scenarios
     python -m training.train_rf_v2 --scenarios seasonal_shock
@@ -44,8 +44,8 @@ def main():
     lo, _ = cfg.SEED_RANGES["rf_train"]
     train_seeds = range(lo, lo + args.n_train_episodes)
     val_seeds = cfg.seed_range("rf_val")
-    forbid_final(train_seeds, "RF-V2 training")
-    forbid_final(val_seeds, "RF-V2 validation")
+    forbid_final(train_seeds, "Random Forest training")
+    forbid_final(val_seeds, "Random Forest validation")
 
     out_dir = Path(args.model_dir)
     out_dir.mkdir(parents=True, exist_ok=True)

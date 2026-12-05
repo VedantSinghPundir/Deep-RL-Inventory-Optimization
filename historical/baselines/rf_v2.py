@@ -1,7 +1,8 @@
 """
-RF-V2: a Random-Forest forecast-based policy, upgraded to match the proposal.
+Random Forest (RF): the retained forecast-based inventory policy.
 
-Differences from RF-V1 (baselines/rf_policy.py, kept unchanged as the original baseline):
+The internal module and serialized-artifact identifier remain ``rf_v2`` for
+reproducibility. The retained implementation:
   * features include calendar information: day/90, sin and cos of 2*pi*day/30
     (the same time features the RL agent observes);
   * the target is TOTAL demand over the 3-day protection window (days t, t+1, t+2),

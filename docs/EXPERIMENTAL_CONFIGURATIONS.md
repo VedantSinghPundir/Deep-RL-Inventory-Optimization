@@ -50,14 +50,18 @@ Seed 9000 was used only for cleanup smoke verification.
 
 Exact selected hyperparameters live in `results/tuning/*_best.json` and each run's `train_summary.json`.
 
-## Baselines
+## Final method scope
 
-- static base-stock, tuned per scenario;
-- time-aware base-stock, including horizon taper;
-- RF-V1 (synthetic legacy reference);
-- RF-V2 with calendar and lag features;
-- exact finite-horizon DP where the assumed demand law permits it;
-- constant order 20.
+- time-aware base-stock, including horizon taper and used as the primary comparator;
+- Random Forest with calendar and lag features;
+- exact finite-horizon Dynamic Programming where the assumed demand law permits it;
+- PPO;
+- DQN.
+
+Internal serialized-model paths, tuning keys, and frozen result identifiers are retained for
+reproducibility, while public labels use “Random Forest” or “RF.” Previously evaluated methods
+remain in frozen raw CSVs and Git history but are excluded from final summaries, figures, and
+conclusions.
 
 The seasonal-shock DP ignores the hidden shock and is not an upper bound. The empirical DP is optimal only under the fitted independent weekday NB2 model.
 

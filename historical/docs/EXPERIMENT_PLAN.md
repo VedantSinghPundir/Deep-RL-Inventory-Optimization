@@ -3,7 +3,7 @@
 ## Decision
 **GO, with documented deviations.** The brief's rules "no sales-only data" and "do not assume unmet demand is zero" cannot both be met with any dataset found. Owner decision: use M5 item-store series (real integer units, single product at one store, scale reachable by selection), treat sales as demand, and state that fitted demand is a lower bound. Sensitivity analysis quantifies what that choice could change. The original environment, results, models and tags are untouched; all work is on branch `extension/empirical-demand`.
 
-## What changed in the code (additive; original scenarios behave identically, 43 tests pass)
+## What changed in the original extension (additive; 43 tests passed at that stage)
 | File | Change |
 |---|---|
 | `environment/empirical_demand.py` (new) | NB2 demand with weekday means; "belief" (fit) vs "world" (sensitivity scale / parameter uncertainty) |
@@ -20,7 +20,7 @@
 With the fitted model, demand is independent given the weekday and the weekday is a function of the day; the observation carries day/90 and sin/cos(2 pi day / 7), which identify the weekday, plus the last 7 demands, inventory and pipeline. The simulated problem is therefore an MDP on observable state. The real world differs (autocorrelated, drifting demand), which is why the historical replay is reported separately: there the problem is misspecified, not a clean MDP. The observation contains no future information (tested).
 
 ## Evaluation protocol
-1. Baselines (static base-stock, time-aware with estimated rates, RF-V2, exact DP under fitted model, always-order-20) tuned on seeds 7000-7099; RF-V2 trained on 8000-8499. Same grids as the original; tuned values lie inside the grids (static B=85, time-aware S=19, RF S=18).
+1. Final-scope baselines (time-aware with estimated rates, Random Forest, exact DP under the fitted model) tuned on seeds 7000-7099; Random Forest trained on 8000-8499. The retained tuned values lie inside their grids (time-aware S=19, RF S=18). Frozen raw files also contain previously evaluated methods that are excluded from final reporting.
 2. RL: PPO and DQN, 12-config equal-budget search (300k steps, tuning seeds 100/101), final 5 training seeds, same budgets as the original (PPO 1.5M, DQN 1.0M).
 3. Development evaluation on seeds 5000-5099; frozen final evaluation on 24000-24199, run once.
 4. Four worlds, all with frozen policies: nominal fitted world; historical replay on 43 held-out 90-day windows (overlapping, stride 7, so not independent); world-scale 1.1 and 1.2 (demand underestimated by 10%/20%); parameter-uncertainty paths.
@@ -28,7 +28,7 @@ With the fitted model, demand is independent given the weekday and the weekday i
 6. Negative results are reported as they are.
 
 ## Preliminary baseline results (development seeds, 100 simulated paths; no RL yet)
-Nominal: DP under fitted model 17,312; time-aware 17,245; RF-V2 17,188; static base-stock 16,723; always-20 16,188. Replay (43 windows): time-aware 15,206; DP 15,188; RF-V2 15,123; static 14,825; always-20 9,402. These are development numbers, not final results.
+Nominal: DP under fitted model 17,312; time-aware 17,245; Random Forest 17,188. Replay (43 windows): time-aware 15,206; DP 15,188; Random Forest 15,123. These are development numbers, not final results.
 
 ## Limits (state in the paper)
 Sales used as demand (lower bound); one series is the primary experiment, others baselines-only; i.i.d. fitted model vs autocorrelated real data; level drift (test block mean 18.3 vs fitted 20.2); aggregation not used; M5 obtained from a mirror; no inventory records, so this is a real-data-calibrated simulation, not a validation on real inventory records.

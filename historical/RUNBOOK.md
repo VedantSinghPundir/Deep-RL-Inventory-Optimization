@@ -7,21 +7,17 @@ imports). All scripts are in `scripts/` and are safe to re-run; training skips f
 
 ```bash
 pip install -r requirements.txt
-./scripts/00_check_setup.sh          # prints versions, runs the 33 unit tests (about 1 minute)
-pip freeze > requirements.lock.txt   # commit this; the audit found no pinned versions before
-git add -A && git commit -m "Add fair-comparison pipeline"
+./scripts/00_check_setup.sh          # prints versions and runs the unit tests
 ```
 
-`.gitignore` housekeeping: the file currently contains the PowerShell wrapper lines
-(`@'` at the top and `'@ | Set-Content ...` at the bottom). Delete those two lines, and add
-`runs/` (model files from training). Keep `results/` tracked: it holds the CSVs the report
-is built from. Model hashes are recorded in each `train_summary.json`.
+The submission already contains its frozen configurations, selected checkpoints, and report
+inputs. Do not retrain or rerun the reserved final evaluation when reproducing the tables.
 
 ## 1. Order of operations
 
 | Step | Command | Time* | What you get |
 |---|---|---|---|
-| A. Reference + baselines (Stage 1, 3) | `./scripts/10_stage1_baselines.sh` | ~10 min | exact DP optimum, tuned baselines, RF-V2, baseline table |
+| A. Reference + baselines (Stage 1, 3) | `./scripts/10_stage1_baselines.sh` | ~10 min | exact DP reference, tuned time-aware base-stock, Random Forest, baseline table |
 | B. Tune RL (seasonal+shock first) | `SCENARIOS="seasonal_shock" ./scripts/20_tune_rl.sh` | ~1.3 h | best PPO and DQN config (12 configs each, 2 seeds each, 300k steps) |
 | C. Final RL training | `SCENARIOS="seasonal_shock" JOBS=2 ./scripts/30_train_rl_final.sh` | ~1 h | 5 seeds each of PPO (1.5M steps) and DQN (1M steps) |
 | D. Look at results (Gate 3) | `SCENARIOS="seasonal_shock" ./scripts/40_dev_evaluate.sh` | ~5 min | tables on the checkpoint-selection seeds, shock-size and shock-timing tests |
@@ -59,22 +55,22 @@ fix it, say so in the report, and re-run on the reserve seeds 6000-6199, reporti
 | `baselines/dp_optimal.py` | exact dynamic programming (stationary, overdispersed, seasonal without shock) |
 | `baselines/time_aware_base_stock.py` | base-stock whose target follows the seasonal wave, with optional end taper |
 | `baselines/rf_v2.py`, `training/train_rf_v2.py` | calendar-aware Random Forest with a 3-day target |
-| `evaluation/tune_baselines.py` | tunes static B, time-aware parameters and RF-V2 safety stock on seeds 7000-7099 |
+| `evaluation/tune_baselines.py` | tunes time-aware parameters and Random Forest safety stock on seeds 7000-7099 |
 | `training/train_rl.py` | one DQN/PPO run: VecNormalize, 8 parallel envs, gamma 0.99, checkpoint selection |
 | `training/tune_rl.py` | equal-budget random search for DQN and PPO |
 | `evaluation/evaluate_policies.py` | the one evaluation script; saves every reward component per episode |
 | `evaluation/summarize.py` | report tables with paired differences and two kinds of confidence interval |
 | `environment/demand_variants.py`, `environment/obs_masks.py` | shock-size/timing variants; ablation masks |
-| `tests/` | 9 new test files (DP against brute force and against the simulator, and more) |
+| `tests/` | environment, policy, DP, simulator, evaluation, and final-protection tests |
 
-The original environment, costs, RF-V1, base-stock and old scripts are untouched. Retire
-`evaluation/evaluate_ppo.py` and `evaluate_dqn.py` (they load the wrong checkpoints); keep
-them only if you want the history.
+The professor-facing scope contains exactly time-aware base-stock, Random Forest, Dynamic
+Programming, PPO, and DQN. Frozen raw records retain earlier evaluated rows for provenance,
+but the report generators filter them out.
 
 ## 5. Things to know before you trust a result
 
 * **The time-aware baseline knows the seasonal wave exactly** (amplitude, period, phase). RL
-  and RF-V2 must learn it from data. It is the strict reference, not a like-for-like learner;
+  and Random Forest must learn it from data. It is the strict reference, not a like-for-like learner;
   report it that way. It does not model the shock.
 * **DP is exact only without the shock.** On `seasonal_shock` the DP row is labelled
   `dp_seasonal_ignoring_shock` and is a reference, not an upper bound.

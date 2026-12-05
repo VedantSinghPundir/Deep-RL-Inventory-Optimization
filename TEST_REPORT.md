@@ -13,11 +13,11 @@ Command, from `synthetic/`:
 python -m pytest -q -p no:cacheprovider
 ```
 
-Initial outcome: `33 passed, 1 error, 2 warnings`. The error was a pytest collection/setup defect in `tests/test_demand_integration.py`: a manually invoked helper was named `test_scenario(scenario)`, causing pytest to request a nonexistent `scenario` fixture.
+Final five-method-scope outcome: `32 passed, 2 warnings in 40.25s`.
 
-Correction: parameterized the existing helper over the same three scenarios and removed its import-time manual loop. No environment or scientific logic changed.
-
-Final outcome: `36 passed, 2 warnings in 43.70s`.
+The end-to-end evaluation test invokes the public baseline interface with `time_aware rf dp`,
+covering time-aware base-stock, the retained Random Forest implementation, and Dynamic
+Programming without using reserved final seeds.
 
 Warnings: Gymnasium reports infinite minimum and maximum bounds for the declared observation `Box`. Actual observations passed containment and finiteness tests. The original observation-space declaration was preserved.
 
@@ -29,9 +29,15 @@ Command, from `historical/`:
 python -m pytest -q -p no:cacheprovider
 ```
 
-Outcome: `46 passed in 59.61s`.
+Final five-method-scope outcome: `42 passed in 87.44s`.
 
-This includes three new prospective empirical final-protection tests. No final seed was evaluated.
+This includes the empirical final-protection tests and an end-to-end public baseline invocation
+with `time_aware rf dp`. No final seed was evaluated.
+
+The staged Git index was also exported to a temporary directory containing exactly 2,223 files
+and no Git metadata, virtual environment, verification output, cache, or bytecode paths. From
+that staged-only export, the synthetic suite passed `32` tests (two warnings) and the historical
+suite passed `42` tests. The temporary export was then removed.
 
 ## Coverage of requested behaviors
 
@@ -43,7 +49,7 @@ This includes three new prospective empirical final-protection tests. No final s
 | Episode termination | integration/environment tests cover day 90 termination and post-terminal behavior |
 | Observation dimensions/bounds | shape 12 and `observation_space.contains` assertions passed; infinite-bound warnings disclosed |
 | Demand determinism | synthetic and empirical fixed-seed tests passed |
-| Baseline action correctness | base-stock, time-aware, RF-V1/RF-V2, policy, and DP tests passed |
+| Retained baseline correctness | time-aware base-stock, Random Forest, and DP simulator/action tests passed; public `rf` CLI mapping passed |
 | RL model loading | all 40 selected checkpoints loaded with their VecNormalize states |
 | Deterministic inference | two passes per scenario on seed 9000 produced identical CSV SHA-256 values |
 | Final-test protection | synthetic existing guard tests and three empirical guard tests passed |
@@ -71,7 +77,8 @@ Verification outputs are intentionally ignored and are not published results.
 
 ## Failures and caveats
 
-No final test remains failing. The initial synthetic collection error and two persistent Gymnasium warnings are documented above. No scientific code was modified merely to suppress a failure or warning.
+No final test remains failing. The two persistent Gymnasium warnings are documented above. No
+reward, dynamics, algorithm, hyperparameter, checkpoint, or raw experimental result was changed.
 
 ## Static repository checks
 

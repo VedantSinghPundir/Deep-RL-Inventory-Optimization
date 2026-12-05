@@ -310,7 +310,7 @@ def fig_behavior(runs_root, tuning_dir, dp_dir, out_dir, scenario="seasonal_shoc
         raise SystemExit("Pick a development seed (not 4000-4199) for the behaviour plot.")
     model, normalize = load_sb3(algo, run / "best_model.zip", run / "best_vecnormalize.pkl", scenario)
     pols = {p.name: p for p in build_baselines(["time_aware"], scenario,
-                                               tuning_dir, None, dp_dir)}
+                                               tuning_dir, dp_dir)}
     env = InventoryEnv(demand_scenario=scenario)
     traces = {}
     for name, pol in pols.items():

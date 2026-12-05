@@ -3,15 +3,16 @@ import os
 import numpy as np
 import pytest
 
-from baselines.dp_optimal import evaluate_policy_exact, make_pmf_fn, static_base_stock_fn
+from baselines.dp_optimal import evaluate_policy_exact, make_pmf_fn
 from baselines.rf_v2 import episode_examples
+from baselines.time_aware_base_stock import time_aware_fn
 from configs import experiment as cfg
 from environment import empirical_demand as ed
 from environment.demand_generator import generate_demand
 from environment.inventory_env import InventoryEnv
 from evaluation import fast_sim
 from evaluation.evaluate_policies import run_episode
-from evaluation.policies import StaticBaseStock
+from evaluation.policies import TimeAwareBaseStock
 
 pytestmark = pytest.mark.skipif(not ed.params_path().exists(), reason="run analysis/m5_fit_demand.py first")
 
@@ -60,8 +61,9 @@ def test_pmf_normalised_and_matches_rate():
 
 
 def test_exact_value_matches_simulation():
-    exact = evaluate_policy_exact("empirical", static_base_stock_fn(85))
-    pol = StaticBaseStock(85)
+    params = {"S": 19, "taper_start": 80, "taper_slope": 2.0}
+    exact = evaluate_policy_exact("empirical", time_aware_fn("empirical", params))
+    pol = TimeAwareBaseStock("empirical", params)
     r = np.array([run_episode(pol, "empirical", s)["reward"] for s in range(5000, 5400)])
     assert abs(r.mean() - exact) < 4 * r.std(ddof=1) / np.sqrt(len(r))
 
@@ -69,8 +71,10 @@ def test_exact_value_matches_simulation():
 def test_fast_sim_matches_environment():
     seeds = range(5000, 5010)
     d = np.stack([generate_demand("empirical", 90, s) for s in seeds])
-    fast = fast_sim.simulate(d, fast_sim.static_order_fn(85))[1]
-    real = [run_episode(StaticBaseStock(85), "empirical", s)["reward"] for s in seeds]
+    params = {"S": 19, "taper_start": 80, "taper_slope": 2.0}
+    fast = fast_sim.simulate(d, fast_sim.time_aware_order_fn("empirical", params))[1]
+    real = [run_episode(TimeAwareBaseStock("empirical", params), "empirical", s)["reward"]
+            for s in seeds]
     assert np.allclose(fast, real)
 
 

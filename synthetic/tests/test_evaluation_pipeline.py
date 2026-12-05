@@ -6,12 +6,12 @@ from pathlib import Path
 
 import numpy as np
 
-from baselines.base_stock import base_stock_policy
+from baselines.time_aware_base_stock import time_aware_order
 from configs import experiment as cfg
 from environment.inventory_env import InventoryEnv
-from evaluation.evaluate_policies import run_episode
+from evaluation.evaluate_policies import baseline_cli_name, run_episode
 from evaluation.metrics import EpisodeAccumulator
-from evaluation.policies import ConstantOrder, StaticBaseStock
+from evaluation.policies import TimeAwareBaseStock
 
 
 def test_reward_components_sum_to_environment_reward():
@@ -31,42 +31,39 @@ def test_reward_components_sum_to_environment_reward():
 
 
 def test_run_episode_matches_direct_loop():
-    pol = StaticBaseStock(72)
+    params = {"S": 13, "taper_start": 80, "taper_slope": 1.0}
+    pol = TimeAwareBaseStock("stationary", params)
     got = run_episode(pol, "stationary", 3200)["reward"]
     env = InventoryEnv()
     env.reset(seed=3200)
     total = 0.0
     for _ in range(cfg.HORIZON):
-        _, r, *_ = env.step(base_stock_policy(env.inventory, env.pending_order, 72))
+        _, r, *_ = env.step(time_aware_order(
+            "stationary", env.day, env.inventory, env.pending_order, params))
         total += r
     assert abs(got - total) < 1e-9
-    assert abs(run_episode(ConstantOrder(20), "stationary", 3200)["reward"]
-               - run_episode(ConstantOrder(20), "stationary", 3200)["reward"]) < 1e-12
-
-
-def test_known_unit_test_value_still_holds():
-    # Report: fixed order of 20 on seed 42 gives 16,684.50 (reproduced by the audit).
-    assert abs(run_episode(ConstantOrder(20), "stationary", 42)["reward"] - 16684.50) < 1e-6
 
 
 def test_final_seeds_are_refused_without_final_flag():
     with tempfile.TemporaryDirectory() as d:
         cmd = [sys.executable, "-m", "evaluation.evaluate_policies", "--scenario", "stationary",
-               "--seeds", "final_test", "--baselines", "always20", "--out", str(Path(d) / "x.csv")]
+               "--seeds", "final_test", "--baselines", "time_aware", "--out", str(Path(d) / "x.csv")]
         r = subprocess.run(cmd, capture_output=True, text=True)
         assert r.returncode != 0
         assert "final-test seeds" in (r.stderr + r.stdout)
 
 
 def test_dev_evaluation_cli_runs_end_to_end():
+    assert baseline_cli_name("rf_v2") == "rf"
     with tempfile.TemporaryDirectory() as d:
         out = Path(d) / "dev.csv"
         cmd = [sys.executable, "-m", "evaluation.evaluate_policies", "--scenario", "stationary",
-               "--seeds", "5000-5004", "--baselines", "always20", "--out", str(out)]
+               "--seeds", "5000-5004", "--baselines", "time_aware", "rf", "dp",
+               "--out", str(out)]
         r = subprocess.run(cmd, capture_output=True, text=True)
         assert r.returncode == 0, r.stderr
         rows = out.read_text().strip().splitlines()
-        assert len(rows) == 6
+        assert len(rows) == 16
         meta = json.loads(Path(str(out) + ".meta.json").read_text())
         assert "config_hash" in meta and "packages" in meta
 

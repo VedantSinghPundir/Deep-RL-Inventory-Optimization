@@ -8,18 +8,18 @@ TAG=${TAG:-final}
 mkdir -p results/dev
 for sc in $SCENARIOS; do
   python -m evaluation.evaluate_policies --scenario $sc --seeds checkpoint_selection \
-    --baselines static_base_stock time_aware rf_v1 rf_v2 dp always20 --rl-algos ppo dqn \
+    --baselines time_aware rf dp --rl-algos ppo dqn \
     --rl-tag $TAG --out results/dev/${sc}_all.csv
 done
 if [[ " $SCENARIOS " == *" seasonal_shock "* ]]; then
   for size in 6 24; do
     python -m evaluation.evaluate_policies --scenario seasonal_shock --seeds checkpoint_selection \
-      --baselines static_base_stock time_aware rf_v2 --rl-algos ppo dqn --rl-tag $TAG \
+      --baselines time_aware rf --rl-algos ppo dqn --rl-tag $TAG \
       --shock-size $size --out results/dev/seasonal_shock_shock${size}.csv
   done
   for start in 8 80; do   # outside the 15-70 range seen in training
     python -m evaluation.evaluate_policies --scenario seasonal_shock --seeds checkpoint_selection \
-      --baselines static_base_stock time_aware rf_v2 --rl-algos ppo dqn --rl-tag $TAG \
+      --baselines time_aware rf --rl-algos ppo dqn --rl-tag $TAG \
       --shock-start $start --out results/dev/seasonal_shock_start${start}.csv
   done
 fi

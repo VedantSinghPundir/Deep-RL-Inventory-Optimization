@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Extension step 1: exact DP under the fitted model, RF-V2 training, baseline tuning (dev seeds only).
+# Extension step 1: exact DP, Random Forest training, and baseline tuning (dev seeds only).
 #   SERIES=FOODS_3_555__CA_1 ./scripts/emp_10_baselines.sh   (default: the active series)
 set -euo pipefail
 cd "$(dirname "$0")/.."

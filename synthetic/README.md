@@ -5,8 +5,8 @@ This directory is the independently executable synthetic component of the profes
 # Deep RL vs. Forecast-Based Inventory Policies under Stochastic and Non-Stationary Demand
 
 MECE-689 (Understanding RL) term project. We ask a narrow question: on a 90-day lost-sales
-inventory problem, when does a model-free deep RL agent (DQN, PPO) beat classical policies,
-and how close does anything get to the exact optimum?
+inventory problem, do model-free DQN and PPO outperform strong classical and forecast-based
+policies, and how close does each method get to the exact optimum?
 
 ## The problem
 
@@ -22,12 +22,16 @@ does not depend on the agent's actions.
 | `overdispersed` | Negative binomial, mean 20, variance 60 |
 | `seasonal_shock` | 20 + 6 sin(2 pi t / 30), plus one hidden +12 demand shock lasting 5 days, starting on a random day in 15-70 |
 
-## Policies compared
+## Final methods
 
-Random orders (floor), static base-stock, time-aware base-stock (knows the seasonal wave; an
-oracle-style reference), Random-Forest forecast policies V1/V2, exact dynamic programming
-(upper bound on the two steady scenarios), DQN, PPO. RL agents: Stable-Baselines3, 5 training
-seeds each, tuned on 2 seeds x 12 configs, best checkpoint chosen on separate development seeds.
+The professor-facing study reports exactly five methods: time-aware base-stock (the primary
+comparator), Random Forest, exact Dynamic Programming, PPO, and DQN. Internal serialized-model
+paths and frozen result identifiers remain unchanged so the retained Random Forest artifacts
+still load. Development-only comparators outside the final scope remain only in frozen raw
+records and Git history and are not part of the final paper comparison.
+
+RL agents use Stable-Baselines3 with 5 training seeds each, 2 tuning seeds, 12 configurations,
+and checkpoint selection on separate development seeds.
 
 ## Evaluation protocol
 
@@ -44,19 +48,20 @@ All policies run on the same demand seeds, so comparisons are paired. Baselines 
 over demand seeds; RL gets t-intervals over the 5 training seeds. We call a difference real only
 if that interval excludes zero. Details: `PREREG_ADDENDUM.md`.
 
-## Main results (final test, paired difference in total reward vs. static base-stock)
+## Main results (final test, paired reward difference vs. time-aware base-stock)
 
 | | stationary | overdispersed | seasonal_shock |
 |---|---|---|---|
-| PPO | -58 | -74 | **+543** |
-| DQN | -100 | -42 | **+541** |
-| Time-aware base-stock | +45 | +81 | +587 |
-| Exact DP | +78 | +127 | n/a (reference ignores the shock) |
+| PPO | -104 | -155 | -43 |
+| DQN | -146 | -123 | -46 |
+| Random Forest | -51 | -81 | +1 |
+| Dynamic Programming | +33 | +46 | -53 (reference ignores the shock) |
 
-* On steady demand there is almost no room: the exact optimum is under 1% above the best simple
-  rule. RL lands within roughly 0.2-0.6% of tuned base-stock and does not beat it.
-* On seasonal demand with a hidden shock RL beats the static rule by about 3.2%, capturing
-  about 93% (PPO) of the gain of the time-aware rule, but never beats the best classical policy.
+* PPO and DQN do not outperform the time-aware comparator in any final synthetic scenario.
+* Random Forest is effectively tied with time-aware base-stock on seasonal-plus-shock demand;
+  its paired interval includes zero.
+* DP is strongest under stationary and overdispersed model assumptions, while the seasonal DP
+  ignores the hidden shock and is a reference rather than an upper bound.
 * Ablations (3 seeds, development seeds, seasonal_shock): removing time features costs about
   900 reward (the agent hoards stock); removing demand lags is not significant at the nominal
   shock; lower discount (gamma 0.9) hurts PPO by about 326. The lag ablation shows a damage
@@ -69,15 +74,15 @@ exact-DP ceiling and the paired, held-out evaluation, not an RL win.
 
 ```
 environment/   inventory simulator and demand variants
-baselines/     base-stock, time-aware base-stock, Random Forest V1/V2, exact DP
+baselines/     time-aware base-stock, Random Forest, exact DP
 training/      PPO/DQN training, hyper-parameter tuning, checkpoint selection callbacks
-evaluation/    policy evaluation, metrics, summaries, figures, random baseline
+evaluation/    policy evaluation, metrics, filtered summaries, figures
 configs/       single source of experiment constants (seeds, scenarios, rewards)
 scripts/       numbered pipeline (below)
 results/       CSV tables behind every number (dev/, tuning/, final/)
 trained_models/ selected PPO/DQN models and their normalisation stats (after step 60)
 figures/       report figures (PNG + PDF)
-tests/         unit tests (33)
+tests/         unit tests for the retained methods and shared environment
 ```
 
 ## Reproduce
@@ -90,7 +95,7 @@ SCENARIOS="seasonal_shock" ./scripts/20_tune_rl.sh
 SCENARIOS="seasonal_shock" JOBS=2 ./scripts/30_train_rl_final.sh
 ./scripts/40_dev_evaluate.sh                # development tables
 ./scripts/45_ablations.sh
-./scripts/70_report_assets.sh               # random baseline + all figures
+./scripts/70_report_assets.sh               # figures from frozen data
 ```
 
 `scripts/50_final_eval.sh` is the single frozen test run; it refuses to run unless the checkout

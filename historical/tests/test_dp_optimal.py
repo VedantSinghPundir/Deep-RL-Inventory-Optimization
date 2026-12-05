@@ -1,8 +1,6 @@
 import numpy as np
 
-from baselines.dp_optimal import (
-    _backward, constant_order_fn, evaluate_policy_exact, solve_dp, static_base_stock_fn,
-)
+from baselines.dp_optimal import _backward, solve_dp
 from configs import experiment as cfg
 from environment.inventory_env import InventoryEnv
 
@@ -73,28 +71,10 @@ def test_exact_values_agree_with_real_environment_simulation():
     m, se = _simulate("stationary", lambda e: res.action(e.day, e.inventory, e.pending_order), seeds)
     assert abs(m - res.value) < 4 * se + 1.0, (m, res.value, se)
 
-    exact_b = evaluate_policy_exact("stationary", static_base_stock_fn(72))
-    from baselines.base_stock import base_stock_policy
-    m, se = _simulate("stationary", lambda e: base_stock_policy(e.inventory, e.pending_order, 72), seeds)
-    assert abs(m - exact_b) < 4 * se + 1.0, (m, exact_b, se)
-
-    exact_20 = evaluate_policy_exact("stationary", constant_order_fn(20))
-    m, se = _simulate("stationary", lambda e: 20, seeds)
-    assert abs(m - exact_20) < 4 * se + 1.0, (m, exact_20, se)
-
-
 def test_known_reference_values():
     # Values reproduced independently of the project code earlier in the review.
     assert abs(solve_dp("stationary").value - 17553.6) < 0.5
-    assert abs(evaluate_policy_exact("stationary", static_base_stock_fn(72)) - 17476.6) < 0.5
     assert abs(solve_dp("seasonal").value - 17551.7) < 0.5
-
-
-def test_optimum_beats_every_reference_policy():
-    for kind in ("stationary", "overdispersed", "seasonal"):
-        opt = solve_dp(kind).value
-        for B in (60, 72, 85):
-            assert evaluate_policy_exact(kind, static_base_stock_fn(B)) <= opt + 1e-6
 
 
 if __name__ == "__main__":

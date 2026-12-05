@@ -3,6 +3,11 @@
 Audit date: 2026-12-02  
 Scope: read-only assessment of both repository copies under this workspace. The only files created by this phase are the four requested audit/planning documents at the workspace root.
 
+> This is a historical pre-cleanup audit. The approved submission scope now reports exactly
+> time-aware base-stock, Random Forest, Dynamic Programming, PPO, and DQN. References below
+> to other policies describe the source repositories as they existed during the audit; their
+> frozen result rows remain provenance records, not final-paper comparisons.
+
 ## Executive assessment
 
 The work contains two completed studies with a credible shared methodology, but it is not yet a submission-ready repository. The synthetic study is the stronger reproducibility anchor: its final CSV metadata points to a clean `v1-frozen` checkout, selected RL models are tracked, and the original history and tags exist. The M5 study is scientifically documented and its available checkpoint hashes are internally consistent, but its final results and RL checkpoints are ignored by Git, its final metadata records a dirty untagged checkout, and its reserved final seed range is not protected by the same code guard used by the synthetic study.
@@ -46,7 +51,7 @@ These pre-existing changes were not altered during this audit.
 1. `configs/experiment.py` fixes environment constants, costs, demand parameters, seed partitions, tuning grids, RL budgets, and hyperparameter spaces.
 2. `environment/inventory_env.py` implements the 90-day lost-sales MDP with two-day lead time, discrete orders 0–40, 12-dimensional observation, and the frozen reward calculation.
 3. `environment/demand_generator.py` supplies stationary Poisson, overdispersed negative-binomial, and seasonal-plus-hidden-shock demand.
-4. Classical policies are implemented in `baselines/`: static base-stock, time-aware base-stock, RF-V1, RF-V2, and dynamic programming.
+4. At audit time, multiple classical policies were implemented in `baselines/`; the approved submission retains time-aware base-stock, Random Forest (the serialized RF-V2 implementation), and dynamic programming.
 5. `scripts/10_stage1_baselines.sh` builds DP/RF artifacts, tunes baselines on seeds 7000–7099, and creates development comparisons.
 6. `training/tune_rl.py` and `training/train_rl.py` tune and train PPO/DQN using Stable-Baselines3, VecNormalize, five final training seeds, and checkpoint selection seeds 5000–5099.
 7. `evaluation/evaluate_policies.py` evaluates all policies on paired demand paths and writes episode-level CSV plus metadata. `evaluation/summarize.py` separates demand-seed and training-seed uncertainty.

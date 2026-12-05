@@ -10,7 +10,7 @@ and the order is  clip(ceil(B_t) - (inventory + pending), 0, 40).
 
 * "Expected demand" uses the *nominal* seasonal wave 20 + 6 sin(2 pi t / 30) for the
   seasonal scenarios and 20 otherwise. The wave's amplitude, period and phase are
-  KNOWN to this policy (oracle profile). The RL agent and RF-V2 must learn the same
+  KNOWN to this policy (oracle profile). The RL agent and Random Forest must learn the same
   structure from data, so this baseline is the strict reference, not a like-for-like
   learner. The shock is not modelled (it is not observable in advance).
 * The optional taper lowers the safety stock linearly near the end of the season,

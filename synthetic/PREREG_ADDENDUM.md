@@ -1,6 +1,11 @@
 # PREREG addendum (DRAFT: read it, change what you disagree with, then commit it
 # BEFORE running anything new. Items marked [PROFESSOR] depend on his answers.)
 
+> Historical protocol record. The policy list and hypotheses below are retained verbatim
+> as pre-result provenance. The approved final report filters comparisons to time-aware
+> base-stock, Random Forest, Dynamic Programming, PPO, and DQN; the former RF-V2 name below
+> denotes the serialized implementation now displayed as Random Forest.
+
 This extends `PREREG.md`. It writes down decisions that were pending so that results cannot
 steer them.
 

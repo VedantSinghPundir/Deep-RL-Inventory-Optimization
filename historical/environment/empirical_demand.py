@@ -6,7 +6,7 @@ with (mu[0..6], r) fitted from one real M5 item-store series by analysis/m5_fit_
 Episode day 0 is a Monday. Nothing else about the environment (costs, lead time, actions,
 dynamics) depends on this module.
 
-"belief" = the fitted parameters. Model-based baselines (time-aware base-stock, DP, RF-V2
+"belief" = the fitted parameters. Model-based baselines (time-aware base-stock, DP, Random Forest
 training data) use the belief. The simulated "world" that generates evaluation paths can differ
 from the belief for sensitivity analyses:
   EMPIRICAL_WORLD_SCALE=1.1        multiplies every weekday mean (demand bias / lost-sales uplift)

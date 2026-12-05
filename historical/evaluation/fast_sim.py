@@ -37,10 +37,6 @@ def simulate(demands, order_fn, costs=None, horizon=cfg.HORIZON, lead_time=cfg.L
     return float(reward.mean()), reward
 
 
-def static_order_fn(B):
-    return lambda t, inv, pend: B - inv - pend
-
-
 def time_aware_order_fn(scenario, params):
     def fn(t, inv, pend):
         return np.ceil(target_level(scenario, t, params)) - inv - pend

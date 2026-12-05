@@ -4,7 +4,7 @@ One evaluation script for every policy (replaces evaluate_ppo.py / evaluate_dqn.
 Examples
   # development look at the baselines on the checkpoint-selection seeds
   python -m evaluation.evaluate_policies --scenario seasonal_shock --seeds checkpoint_selection \
-      --baselines static_base_stock time_aware rf_v1 rf_v2 dp always20 \
+      --baselines time_aware rf dp \
       --out results/dev/seasonal_shock_baselines.csv
 
   # baselines + all trained RL runs (best checkpoints, every training seed found)
@@ -62,19 +62,24 @@ def find_rl_runs(root, algo, scenario, tag):
     return sorted(base.glob("seed*")) if base.exists() else []
 
 
+def baseline_cli_name(value):
+    """Expose ``rf`` publicly while accepting the frozen ``rf_v2`` alias."""
+    return "rf" if value == "rf_v2" else value
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--scenario", choices=cfg.ALL_SCENARIOS, required=True)
     ap.add_argument("--seeds", required=True,
                     help="named range (e.g. checkpoint_selection, final_test) or 'lo-hi'")
-    ap.add_argument("--baselines", nargs="*", default=[],
-                    help="static_base_stock time_aware rf_v1 rf_v2 dp always20")
+    ap.add_argument("--baselines", nargs="*", default=[], type=baseline_cli_name,
+                    choices=["time_aware", "rf", "dp"],
+                    help="retained classical methods")
     ap.add_argument("--rl-algos", nargs="*", default=[], choices=["ppo", "dqn"])
     ap.add_argument("--rl-root", default="runs")
     ap.add_argument("--rl-tag", default="final")
     ap.add_argument("--rl-checkpoint", choices=["best", "final"], default="best")
     ap.add_argument("--tuning-dir", default="results/baseline_tuning")
-    ap.add_argument("--rf-v1-model", default="models/rf_stationary.joblib")
     ap.add_argument("--dp-dir", default="models/dp")
     # --- extension (empirical scenario) options -------------------------------
     ap.add_argument("--empirical-params", default=None,
@@ -160,8 +165,7 @@ def main():
                          "demand_seed": s, **r})
 
     used_params = {}
-    for pol in build_baselines(args.baselines, args.scenario, args.tuning_dir,
-                               args.rf_v1_model, args.dp_dir):
+    for pol in build_baselines(args.baselines, args.scenario, args.tuning_dir, args.dp_dir):
         print(f"[baseline] {pol.name} {pol.params}", flush=True)
         results = [run_episode(pol, args.scenario, s, None if demands is None else demands[i])
                    for i, s in enumerate(seeds)]

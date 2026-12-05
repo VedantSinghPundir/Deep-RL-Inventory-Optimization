@@ -2,7 +2,7 @@
 Turn evaluation CSVs into the report tables (markdown + CSV).
 
     python -m evaluation.summarize results/final/*.csv \
-        --reference static_base_stock time_aware_base_stock \
+        --reference time_aware_base_stock \
         --dp-csv results/dp_reference.csv --out results/summary_final
 
 Two kinds of uncertainty are kept apart, because they answer different questions:
@@ -25,6 +25,19 @@ from scipy import stats
 
 RL_POLICIES = ("ppo", "dqn")
 DP_KIND = {"stationary": "stationary", "overdispersed": "overdispersed"}
+FINAL_POLICY_IDS = {
+    "time_aware_base_stock", "rf_v2", "dp_optimal",
+    "dp_seasonal_ignoring_shock", "dp_fitted_model", "ppo", "dqn",
+}
+DISPLAY_NAME = {
+    "time_aware_base_stock": "Time-aware base-stock",
+    "rf_v2": "Random Forest (RF)",
+    "dp_optimal": "Dynamic Programming (DP)",
+    "dp_seasonal_ignoring_shock": "Dynamic Programming (shock-ignoring)",
+    "dp_fitted_model": "Dynamic Programming (fitted model)",
+    "ppo": "PPO",
+    "dqn": "DQN",
+}
 
 
 def t_ci(x, level=0.95):
@@ -67,13 +80,14 @@ def per_policy_summary(df, dp_exact):
             spread = ""
         gap = f"{100 * (dp_exact - m) / dp_exact:.2f}%" if dp_exact else ""
         rows.append([
-            pol, f"{m:.1f}", f"[{lo:.1f}, {hi:.1f}]", ci_note, spread,
+            DISPLAY_NAME.get(pol, pol), f"{m:.1f}", f"[{lo:.1f}, {hi:.1f}]", ci_note, spread,
             f"{sub.profit.mean():.1f}", f"{sub.fill_rate.mean():.3f}",
             f"{sub.stockout_days.mean():.1f}", f"{sub.avg_inventory.mean():.1f}", gap,
         ])
     order = {p: i for i, p in enumerate(
-        ["dp_optimal", "dp_seasonal_ignoring_shock", "time_aware_base_stock",
-         "static_base_stock", "rf_v2", "rf_v1", "ppo", "dqn", "always_order_20"])}
+        ["Dynamic Programming (DP)", "Dynamic Programming (shock-ignoring)",
+         "Dynamic Programming (fitted model)", "Time-aware base-stock",
+         "Random Forest (RF)", "PPO", "DQN"])}
     rows.sort(key=lambda r: order.get(r[0], 99))
     headers = ["policy", "mean reward", "95% CI", "CI basis", "range across train seeds",
                "profit", "fill rate", "stockout days", "avg inventory",
@@ -103,21 +117,22 @@ def paired_vs_reference(df, ref):
         else:
             ci_train, lo, hi, basis = "", lo_d, hi_d, "demand seeds"
         verdict = ("better" if lo > 0 else "worse" if hi < 0 else "no significant difference")
-        rows.append([pol, f"{md:+.1f}", f"[{lo_d:.1f}, {hi_d:.1f}]", ci_train,
+        rows.append([DISPLAY_NAME.get(pol, pol), f"{md:+.1f}", f"[{lo_d:.1f}, {hi_d:.1f}]", ci_train,
                      f"{verdict} ({basis})"])
-    return md_table(["policy", f"mean reward minus {ref}", "CI (demand seeds)",
+    return md_table(["policy", f"mean reward minus {DISPLAY_NAME.get(ref, ref)}", "CI (demand seeds)",
                      "CI (training seeds)", "conclusion"], rows)
 
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("csvs", nargs="+")
-    ap.add_argument("--reference", nargs="*", default=["static_base_stock", "time_aware_base_stock"])
+    ap.add_argument("--reference", nargs="*", default=["time_aware_base_stock"])
     ap.add_argument("--dp-csv", default=None)
     ap.add_argument("--out", required=True, help="path prefix; writes <out>.md and <out>.csv")
     args = ap.parse_args()
 
     df = pd.concat([pd.read_csv(p, keep_default_na=False) for p in args.csvs], ignore_index=True)
+    df = df[df["policy"].isin(FINAL_POLICY_IDS)].copy()
     df["train_seed"] = df["train_seed"].astype(str)
 
     dp_ref = None
@@ -125,7 +140,9 @@ def main():
         dp_ref = pd.read_csv(args.dp_csv)
 
     md = ["# Evaluation summary", "",
-          f"Sources: {', '.join(args.csvs)}", ""]
+          f"Sources: {', '.join(args.csvs)}", "",
+          "Final paper scope: Time-aware base-stock, Random Forest (legacy data id `rf_v2`), "
+          "Dynamic Programming, PPO, and DQN. Frozen source CSVs remain unfiltered.", ""]
     flat = []
     for (scenario, variant), g in df.groupby(["scenario", "variant"]):
         md += [f"## {scenario} ({variant})", ""]
@@ -139,7 +156,8 @@ def main():
         md += [per_policy_summary(g, dp_exact), ""]
         for ref in args.reference:
             if ref in g.policy.unique():
-                md += [f"### Paired difference against {ref}", "", paired_vs_reference(g, ref), ""]
+                md += [f"### Paired difference against {DISPLAY_NAME.get(ref, ref)}", "",
+                       paired_vs_reference(g, ref), ""]
         flat.append(g.groupby(["scenario", "variant", "policy", "train_seed"])[
             ["reward", "profit", "fill_rate", "stockout_days", "avg_inventory"]].mean().reset_index())
 
