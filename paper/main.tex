@@ -13,7 +13,7 @@
 \title{Evaluating Deep Reinforcement Learning Against Forecast-Based Inventory Policies Under Stochastic and Non-Stationary Demand}
 
 \author{\IEEEauthorblockN{Vedant Singh Pundir}
-\IEEEauthorblockA{Department of Mechanical Engineering\\
+\IEEEauthorblockA{M.S. in Artificial Intelligence\\
 Rochester Institute of Technology\\
 Rochester, New York, USA}}
 
@@ -21,7 +21,7 @@ Rochester, New York, USA}}
 \maketitle
 
 \begin{abstract}
-Deep reinforcement learning (DRL) is attractive for inventory control because it can optimize sequential decisions without an explicit demand model. Its advantage is less clear when it is compared with policies that exploit known seasonality, forecasts, or a fitted stochastic model. This paper compares Proximal Policy Optimization (PPO) and Deep Q-Network (DQN) with time-aware base-stock, Random Forest (RF), and finite-horizon Dynamic Programming (DP) in a 90-day lost-sales system with a two-day lead time. Two completed studies are reported: controlled Poisson, overdispersed, and seasonal-plus-shock demand, and a Walmart M5-calibrated study with fitted-model simulation, held-out sales replay, and demand-model sensitivities. Final evaluation separates demand-path uncertainty from variation across five RL training seeds. PPO and DQN did not outperform time-aware base-stock in any held-out setting. RF matched it under seasonal shock, while DP was strongest when its assumed demand law was correct. DQN exhibited substantial checkpoint and seed instability. Removing time features caused the largest ablation loss. The results show that DRL learned competitive policies, but structural demand information and stable forecast-based control remained more valuable in this small, finite-horizon setting.
+Deep reinforcement learning (DRL) is attractive for inventory control because it can optimize sequential decisions without an explicit demand model. Its advantage is less clear when it is compared with policies that exploit known seasonality, forecasts, or a fitted stochastic model. This paper reports five selected methods: Proximal Policy Optimization (PPO), Deep Q-Network (DQN), time-aware base-stock, Random Forest (RF), and finite-horizon Dynamic Programming (DP), in a 90-day lost-sales system with a two-day lead time. Two completed studies cover controlled Poisson, overdispersed, and seasonal-plus-shock demand and a Walmart M5-calibrated study with fitted-model simulation, held-out sales replay, and demand-model sensitivities. Final evaluation separates demand-path uncertainty from variation across five RL training seeds. Across eight frozen settings, PPO and DQN mean paired differences relative to time-aware base-stock ranged from $-446.6$ to $-43.3$ and $-375.2$ to $-46.0$ reward units; neither agent led it. DP was strongest when its assumed law was correct, whereas RF was competitive under seasonal shock. DQN exhibited substantial checkpoint and seed instability, and removing time features caused the largest ablation loss. Thus DRL learned credible policies, but structured demand information remained more valuable in this small, finite-horizon setting.
 \end{abstract}
 
 \begin{IEEEkeywords}
@@ -33,7 +33,7 @@ Inventory replenishment couples decisions over time: an order incurs cost now, a
 
 Prior inventory studies show that carefully tuned DRL can approach strong heuristics on difficult stationary problems, while also emphasizing the continuing value of structural policies \cite{gijsbrechts2022}. This motivates a stricter question than whether an agent can learn to replenish: \emph{Do PPO and DQN outperform strong classical and forecast-based policies when demand is stochastic, seasonal, shocked, or imperfectly estimated from retail sales?}
 
-This work makes three contributions. First, it evaluates exactly five methods under identical inventory dynamics: time-aware base-stock, RF, DP, PPO, and DQN. Second, it combines controlled synthetic demand with an M5-calibrated study and held-out historical sales replay. Third, it separates uncertainty across demand paths from uncertainty across RL training seeds, reports negative results, and uses ablations and learning curves to diagnose policy behavior. The main finding is that the model-free agents are competitive but do not surpass time-aware base-stock in any frozen final setting.
+This work makes three contributions. First, it reports a final comparison of five selected methods under identical inventory dynamics: time-aware base-stock, RF, DP, PPO, and DQN. Second, it combines controlled synthetic demand with an M5-calibrated study and held-out historical sales replay. Third, it separates uncertainty across demand paths from uncertainty across RL training seeds, reports negative results, and uses ablations and learning curves to diagnose policy behavior. The main finding is that the model-free agents are competitive but do not surpass time-aware base-stock in any frozen final setting.
 
 \section{Related Work}
 Base-stock policies raise inventory position to a target and remain a central benchmark in periodic-review control \cite{janakiraman2004}. DP provides a principled solution for finite discrete Markov decision processes but inherits the assumed transition model and truncation \cite{puterman1994}. RF offers a nonlinear supervised forecast by averaging randomized decision trees \cite{breiman2001}; here it predicts lead-time demand and feeds that forecast into an order-up-to rule.
@@ -61,7 +61,7 @@ The observation is
 s_t=\left[I_t/100,P_t/40,D_{t-1:t-7}/40,t/T,\right.\\
 \left.\sin(2\pi t/C),\cos(2\pi t/C)\right],
 \end{multline}
-a 12-dimensional vector with $C=30$ for synthetic demand and $C=7$ for M5. The observation is not a minimal Markov state for every process: lags are redundant under i.i.d. demand, while a hidden shock and autocorrelated retail residuals create partial model mismatch. Unit tests validate reward decomposition, lead-time transitions, action blocking, observation containment, deterministic seeding, and day-90 termination. The final-scope suites contain 32 synthetic and 42 historical tests; all passed.
+a 12-dimensional vector with $C=30$ for synthetic demand and $C=7$ for M5. In the seasonal-shock simulator, shock onset and current demand are hidden when $q_t$ is chosen; lagged demands reveal only previous realizations, so the shock regime is partially observed. Those lags contain full simulated demand, including units exceeding stock, which would not generally be observable in a lost-sales operation. By contrast, the fitted M5 simulator is Markov under its independent weekday model; held-out residual autocorrelation instead indicates model misspecification, and replay substitutes recorded sales for unavailable uncensored demand. Unit tests validate reward decomposition, lead-time transitions, action blocking, observation containment, deterministic seeding, and day-90 termination. The final-scope suites contain 32 synthetic and 42 historical tests; all passed.
 
 \section{Methodology}
 \subsection{Structured and Forecast-Based Policies}
@@ -73,7 +73,7 @@ H_t &= \left\lceil\sum_{j=t}^{\min(t+L,T-1)}m_j+S_t\right\rceil,
 \end{align}
 For synthetic seasonal demand, $m_j$ contains the known periodic wave but not the hidden shock. For M5, it contains fitted weekday means. Thus it is the primary comparator and has more structural information than model-free RL.
 
-The \emph{RF} policy uses seven demand lags and calendar features to predict $\sum_{k=0}^{2}D_{t+k}$. Its order target is $H_t=\lceil\widehat{\sum_{k=0}^{2}D_{t+k}}+S\rceil$. Each forest has 200 trees, depth 12, minimum leaf size 5, and seed 42. Scenario-specific safety stock is tuned on development paths. RF follows the direct multi-step forecasting principle but converts the forecast into an operational action through inventory position.
+The \emph{RF} policy uses seven demand lags and calendar features to predict $\sum_{k=0}^{2}D_{t+k}$. Its order target is $H_t=\lceil\widehat{\sum_{k=0}^{2}D_{t+k}}+S\rceil$. Each forest has 200 trees, depth 12, minimum leaf size 5, and seed 42. Frozen tuning files select time-aware $(S,t_0,\alpha)$ values $(13,80,1)$, $(22,80,2)$, $(19,70,1)$, and $(19,80,2)$ and RF safety stocks $12$, $20$, $13$, and $18$ for stationary, overdispersed, seasonal-shock, and M5 demand, respectively; the values are recorded in the scenario \texttt{baseline\_tuning/*.json} results.
 
 The \emph{DP} state is $(t,I,P)$. For demand mass $f_t(d)$,
 \begin{align}
@@ -138,25 +138,25 @@ The primary metric is 90-day penalized reward; profit, fill rate, stockout days,
 \subsection{Synthetic Demand}
 Figure~\ref{fig:synthetic} shows that PPO and DQN trail time-aware base-stock in all three final scenarios. Under stationary demand, paired differences are $-103.5$ for PPO and $-145.5$ for DQN; DP is $+33.3$ and RF is $-51.1$. Under overdispersion, PPO and DQN are $-155.1$ and $-123.0$, while DP remains $+46.2$. These gaps are small relative to total reward but their reported intervals exclude zero.
 
-Seasonal shock is the closest comparison. RF differs by only $+1.0$ (95\% demand-seed CI $[-17.1,19.0]$), making it statistically indistinguishable from time-aware base-stock. PPO is $-43.3$ (training-seed CI $[-53.0,-33.6]$), DQN is $-46.0$ ($[-71.5,-20.5]$), and shock-ignoring DP is $-52.7$. The structured baseline handles the known wave efficiently; RF learns a comparable lead-time target. RL receives the same calendar observation but must learn the ordering rule, horizon effect, and response to shocks jointly.
+Seasonal shock is the closest comparison. RF differs by $+1.0$ with a 95\% demand-seed CI of $[-17.1,19.0]$; because the interval spans zero, these data do not determine whether RF's expected difference is positive or negative. PPO is $-43.3$ (training-seed CI $[-53.0,-33.6]$), DQN is $-46.0$ ($[-71.5,-20.5]$), and shock-ignoring DP is $-52.7$. Experimentally, the time-aware and RF point estimates are nearly equal. A plausible explanation is that both exploit calendar structure directly, whereas RL must learn the ordering rule, horizon effect, and response to shocks jointly.
 
 \begin{table*}[t]
-\caption{Mean Penalized-Reward Difference Relative to Time-Aware Base-Stock}
+\caption{Absolute Time-Aware Reward and Mean Paired Differences}
 \label{tab:diffs}
 \centering
 \footnotesize
-\begin{tabular}{@{}lrrrr@{}}
+\begin{tabular}{@{}lrrrrr@{}}
 \toprule
-Final setting & DP & RF & PPO & DQN\\
+Final setting & Time-aware & DP--TA & RF--TA & PPO--TA & DQN--TA\\
 \midrule
-Synthetic stationary & $+33.3$ & $-51.1$ & $-103.5$ & $-145.5$\\
-Synthetic overdispersed & $+46.2$ & $-80.6$ & $-155.1$ & $-123.0$\\
-Synthetic seasonal + shock & $-52.7$ & $+1.0$ & $-43.3$ & $-46.0$\\
-M5 nominal simulation & $+56.1$ & $-90.1$ & $-165.9$ & $-194.7$\\
-M5 parameter uncertainty & $+58.5$ & $-72.8$ & $-164.5$ & $-198.2$\\
-M5 historical replay & $-17.4$ & $-82.1$ & $-125.9$ & $-272.8$\\
-M5 demand scale $1.1$ & $+41.2$ & $-60.6$ & $-280.6$ & $-248.0$\\
-M5 demand scale $1.2$ & $-47.1$ & $-28.2$ & $-446.6$ & $-375.2$\\
+Synthetic stationary & $17{,}448.4$ & $+33.3$ & $-51.1$ & $-103.5$ & $-145.5$\\
+Synthetic overdispersed & $16{,}708.5$ & $+46.2$ & $-80.6$ & $-155.1$ & $-123.0$\\
+Synthetic seasonal + shock & $17{,}631.5$ & $-52.7$ & $+1.0$ & $-43.3$ & $-46.0$\\
+M5 nominal simulation & $17{,}091.4$ & $+56.1$ & $-90.1$ & $-165.9$ & $-194.7$\\
+M5 parameter uncertainty & $17{,}108.5$ & $+58.5$ & $-72.8$ & $-164.5$ & $-198.2$\\
+M5 historical replay & $15{,}205.6$ & $-17.4$ & $-82.1$ & $-125.9$ & $-272.8$\\
+M5 demand scale $1.1$ & $18{,}622.0$ & $+41.2$ & $-60.6$ & $-280.6$ & $-248.0$\\
+M5 demand scale $1.2$ & $19{,}632.4$ & $-47.1$ & $-28.2$ & $-446.6$ & $-375.2$\\
 \bottomrule
 \end{tabular}
 \end{table*}
@@ -173,7 +173,7 @@ In nominal fitted-model simulation (Fig.~\ref{fig:m5}), DP leads time-aware base
 
 Historical replay changes both level and ranking. Mean reward falls from 17,091 for time-aware in nominal simulation to 15,206 in replay, consistent with lower held-out sales. DP is $-17.4$ with a demand-window interval spanning zero; RF is $-82.1$, PPO $-125.9$, and DQN $-272.8$. These results test policies on saved sales paths, not on the simulated NB2 law, but the overlap among windows prevents treating their interval as confirmatory independent-sample inference.
 
-Demand-scale stress reveals asymmetric robustness. At $+10\%$, DP remains $+41.2$, whereas PPO and DQN fall to $-280.6$ and $-248.0$. At $+20\%$, even the misspecified fitted-model DP is $-47.1$, RF remains close at $-28.2$, and PPO/DQN fall to $-446.6$ and $-375.2$. All policies lose fill rate as demand rises. The forecast-based policies degrade more gracefully because their order targets preserve an explicit lead-time demand estimate; the frozen RL policies have no online adaptation mechanism.
+Demand-scale stress reveals asymmetric robustness. At $+10\%$, DP remains $+41.2$, whereas PPO and DQN fall to $-280.6$ and $-248.0$. At $+20\%$, even the misspecified fitted-model DP is $-47.1$, RF remains close at $-28.2$, and PPO/DQN fall to $-446.6$ and $-375.2$. Experimentally, all policies lose fill rate and the forecast-based policies' paired gaps grow less sharply. A plausible explanation is that their order targets preserve an explicit lead-time demand estimate, while the frozen RL policies have no online adaptation mechanism.
 
 \subsection{Operational Metrics and Information Asymmetry}
 Penalized reward and operational profit must not be conflated. Profit excludes the shortage penalty, so two policies with similar sales can separate when one carries less stock or avoids more lost demand. In stationary synthetic demand, time-aware base-stock attains 0.992 fill rate, versus 0.988 for both PPO and DQN. Under overdispersion, time-aware and DQN both round to 0.984 fill, yet time-aware earns 123 more reward because the timing and cost of inventory differ. In seasonal shock, RF and time-aware both achieve approximately 0.982 fill and their reward difference is negligible. The final ranking is therefore not explained by service level alone.
@@ -184,15 +184,20 @@ The five policies also receive different forms of information. Time-aware base-s
 
 \begin{figure*}[t]
 \centering
-\includegraphics[width=0.98\textwidth]{figures/synthetic_learning.pdf}
-\caption{Checkpoint-selection reward during final synthetic training. Lines are means across five training seeds and bands are seed minima to maxima. Horizontal references are fixed policies, not learning curves.}
-\label{fig:learning}
+\begin{minipage}[c]{0.60\textwidth}
+\includegraphics[width=\linewidth]{figures/synthetic_learning.pdf}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.36\textwidth}
+\includegraphics[width=\linewidth]{figures/synthetic_behavior.pdf}
+\end{minipage}
+\caption{Left: checkpoint-selection reward during final synthetic training; lines are five-seed means and bands span seed minima to maxima. Right: one illustrative seasonal-shock episode (demand seed 5007), not population evidence.}
+\label{fig:learning_behavior}
 \end{figure*}
 
 \subsection{Learning Stability and Policy Behavior}
-Figure~\ref{fig:learning} separates the algorithms more clearly than final means alone. PPO improves smoothly and ends in narrow seed ranges. DQN sometimes finds a competitive checkpoint but subsequently degrades; its last-step ranges are especially wide for overdispersed and seasonal demand. The same pattern appears under M5: mean best selected reward is 17,067 for DQN, while its last-step rewards range from 16,504 to 17,097; PPO's corresponding last-step range is 17,034 to 17,108. Checkpoint selection therefore materially protects DQN from late-training collapse, but it also consumes a separate development seed range.
+The left panel of Fig.~\ref{fig:learning_behavior} separates the algorithms more clearly than final means alone. PPO improves smoothly and ends in narrow seed ranges. DQN sometimes finds a competitive checkpoint but subsequently degrades; its last-step ranges are especially wide for overdispersed and seasonal demand. The same pattern appears under M5: mean best selected reward is 17,067 for DQN, while its last-step rewards range from 16,504 to 17,097; PPO's corresponding last-step range is 17,034 to 17,108. Checkpoint selection therefore materially protects DQN from late-training collapse, but it also consumes a separate development seed range.
 
-One saved seasonal episode (demand seed 5007) illustrates behavior without serving as population evidence. PPO scores 18,411 versus 18,442 for time-aware base-stock. Inventory timing is broadly similar, but PPO orders are more variable and it builds stock sharply near the shock. This supports a conservative explanation: PPO learned the main replenishment structure, yet the explicit order-up-to calculation remains smoother and slightly more efficient.
+The right panel shows one saved seasonal episode (demand seed 5007) without serving as population evidence. PPO scores 18,411 versus 18,442 for time-aware base-stock. The traces establish more variable PPO orders and a sharp stock build near the shock in this episode; inferring that PPO learned a less efficient replenishment rule is plausible but not identified by one trajectory.
 
 \begin{figure*}[t]
 \centering
@@ -204,7 +209,7 @@ One saved seasonal episode (demand seed 5007) illustrates behavior without servi
 \subsection{Ablation and Failure Analysis}
 Figure~\ref{fig:ablation} shows that removing the three time features is consistently most damaging. On nominal development demand, PPO drops from 17,660 to 16,773 and DQN from 17,627 to 16,734. Removing seven demand lags has a much smaller nominal effect, although its penalty grows under a shock of size 24. Reducing $\gamma$ from 0.99 to 0.9 reduces nominal PPO reward to 17,334, compared with 17,567 for DQN. These are three-seed development experiments rather than held-out final tests, so they diagnose representation and optimization rather than establish new confirmatory comparisons. They suggest that horizon and calendar phase are central, while recent history mainly helps detect larger unannounced disturbances.
 
-Across both studies, the negative result is informative. The problem has low-dimensional actions, a short horizon, and strong known calendar structure. Time-aware base-stock and DP encode that structure directly, while RF estimates the operationally relevant three-day demand target. PPO and DQN must discover the same structure from reward. Their flexibility therefore adds estimation and optimization variance without a compensating source of hidden control complexity in the tested settings.
+Across both studies, the established result is that PPO and DQN do not lead time-aware base-stock in the frozen comparisons. The problem also has low-dimensional actions, a short horizon, and strong calendar structure. A plausible explanation is that time-aware base-stock and DP encode that structure directly and RF estimates a three-day target, whereas PPO and DQN must infer the same structure from reward; the experiments do not isolate this mechanism causally.
 
 \subsection{Reproducibility Controls}
 Code, configurations, trained models, and frozen result artifacts are available at \url{https://github.com/VedantSinghPundir/Deep-RL-Inventory-Optimization}.
