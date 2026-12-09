@@ -46,6 +46,7 @@ The complete freeze is in `verification_environment_freeze.txt`. This environmen
    five-method scope, professor-facing figures were regenerated from existing result and
    learning-curve files only; no evaluation or training was run.
 6. Empirical final-seed guard tests rejected non-final use and protected existing output bytes without evaluating final seeds.
+7. The paper's post-hoc crossed bootstrap was rerun after adding design assertions. It verified five training seeds, 200 demand paths, unique reference rows, and complete paired coverage; the output CSV remained byte-for-byte unchanged.
 
 ## Integrity rules
 
@@ -55,6 +56,7 @@ The complete freeze is in `verification_environment_freeze.txt`. This environmen
 - Check `FILE_MANIFEST.sha256` before and after handling artifacts.
 - Treat model ZIPs and VecNormalize files as inseparable pairs.
 - Do not interpret regenerated PNG/PDF byte differences across matplotlib versions as numerical-result changes; compare source CSVs and visual content.
+- Run `python paper/posthoc_analysis.py` from the repository root to reproduce the paper's post-hoc uncertainty table from frozen CSVs.
 
 ## Known warnings
 

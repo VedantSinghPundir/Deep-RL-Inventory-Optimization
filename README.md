@@ -20,7 +20,7 @@ README.md                         this guide
 synthetic/                        complete controlled experiment
 historical/                       complete M5-calibrated experiment
 docs/                             provenance, configuration, and reproducibility records
-paper/                            paper/report placement note
+paper/                            authoritative six-page IEEE paper and post-hoc analysis
 CLEANUP_REPORT.md                 conservative cleanup record
 FILE_MANIFEST.sha256              SHA-256 manifest for the submission
 TEST_REPORT.md                    test and model-load outcomes
@@ -61,6 +61,9 @@ Gymnasium warnings); historical `42 passed`.
 
 ## Inspect existing results
 
+- Final paper: [`paper/main.pdf`](paper/main.pdf)
+- Paper source and reproducibility notes: [`paper/README.md`](paper/README.md)
+- Post-hoc crossed-bootstrap results: [`paper/POSTHOC_ANALYSIS.md`](paper/POSTHOC_ANALYSIS.md)
 - Synthetic summary: [`synthetic/results/final/summary.md`](synthetic/results/final/summary.md)
 - Synthetic figures: [`synthetic/figures/`](synthetic/figures/)
 - M5 final summary: [`historical/results/emp/FOODS_3_555__CA_1/final/summary.md`](historical/results/emp/FOODS_3_555__CA_1/final/summary.md)
@@ -102,6 +105,16 @@ python -m evaluation.summarize \
 ```
 
 These commands were verified against the frozen summaries.
+
+## Reproduce the paper's post-hoc uncertainty analysis
+
+The paper's crossed bootstrap reads the frozen final CSVs and validates five unique RL training seeds, 200 unique demand paths, unique reference-policy rows, and complete paired coverage before resampling:
+
+```bash
+python paper/posthoc_analysis.py
+```
+
+The script regenerates `paper/posthoc_two_way_uncertainty.csv` and `paper/POSTHOC_ANALYSIS.md` without training or policy evaluation.
 
 ## Regenerate figures safely
 

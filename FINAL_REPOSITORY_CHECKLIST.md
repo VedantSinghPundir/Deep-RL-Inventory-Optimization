@@ -78,7 +78,7 @@
 ## Pending user action/approval
 
 - [ ] Review the professor-facing working tree and reports.
-- [ ] Add the actual final paper/report under `paper/` if desired.
+- [x] Authoritative six-page IEEE paper and post-hoc analysis integrated under `paper/`.
 - [x] Keep external backup/archive directories private and recoverable; do not include them in the academic submission.
 - [ ] Approve or reject the five-method scope commit.
 - [ ] Separately approve any push or artifact release.
