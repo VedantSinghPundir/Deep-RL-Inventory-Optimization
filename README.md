@@ -61,7 +61,7 @@ Gymnasium warnings); historical `42 passed`.
 
 ## Inspect existing results
 
-- Final paper: [`paper/main.pdf`](paper/main.pdf)
+- Final paper: [`paper/MECE-689_Vedant_Singh_Pundir_Project_Report.pdf`](paper/MECE-689_Vedant_Singh_Pundir_Project_Report.pdf)
 - Paper source and reproducibility notes: [`paper/README.md`](paper/README.md)
 - Post-hoc crossed-bootstrap results: [`paper/POSTHOC_ANALYSIS.md`](paper/POSTHOC_ANALYSIS.md)
 - Synthetic summary: [`synthetic/results/final/summary.md`](synthetic/results/final/summary.md)
